@@ -8,8 +8,9 @@
      45–92%  the order holds; then it resets
    Behind the phone, the cycle: a rounded square with an Order and a Delivered node and
    a single soft point of light going round (Order → Delivered over the top, back along
-   the bottom), SMIL along the line itself, 7s per half (port-figma.py builds it).
-   Artwork: assets/covers/ah/ah-compact-figma.svg (Figma), with the story's classes added.
+   the bottom), SMIL along the line itself, 7s per half (import-figma.py builds it).
+   Artwork from Figma (edited from assets/covers/ah/ah-compact.svg), put on the page by
+   assets/covers/import-figma.py, which adds the story's classes.
    The phone is the shared frame (assets/covers/SPEC.md); six of the original grocery
    illustrations sit in front, framing the phone's edges; they stay still. Hover a
    grocery item to lift it (real pointer above

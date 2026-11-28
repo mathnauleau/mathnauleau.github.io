@@ -19,8 +19,8 @@ Note: GitHub Pages publishes this folder too (it's reachable by URL, not linked)
 | DesignOps | `#project10` | `.ops` / `ops-` | `ops.css` | `ops/designops.svg` (site export, animated) |
 | Pantry Design System | `#project1` | `.pds` / `pds-` | `pds.css` | `pds/pantry.svg` (drawn for the site, from a screenshot) |
 | Data tool | `#project15` | `.xl` / `xl-` | `xl.css` | `xl/data-tool.svg` (drawn for the site, from an Excel-style reference); stills `data-tool-1-spreadsheet.svg`, `data-tool-2-dashboard.svg` |
-| Home energy app | `#project16` | `.nrg` / `nrg-` | `nrg.css` | `nrg/home-energy.svg` (site export, animated); source `nrg/home-energy-figma.svg` (Figma) |
-| AH Compact | `#project4` | `.ah` / `ah-` | `ah.css` | `ah/ah-compact.svg` (site export, animated); originals `ah/groceries.svg`, `ah/iphone-12-mini.svg` |
+| Home energy app | `#project16` | `.nrg` / `nrg-` | `nrg.css` | `nrg/home-energy.svg` (site export, animated; edit it in Figma, see below) |
+| AH Compact | `#project4` | `.ah` / `ah-` | `ah.css` | `ah/ah-compact.svg` (site export, animated; edit it in Figma, see below); original `ah/groceries.svg` |
 | Not the brief | `#project13` (currently commented out) | `.ntb` / `ntb-` | `ntb.css` | — Built from `not the brief.svg`, not stored yet |
 | Cookbook.md | `#project14` | `.cbk` / `cbk-` | `cbk.css` | `cbk/cookbook.svg` (drawn for the site, including the flat tarte tatin) |
 | Island Slide Puzzle | `#project5` | `.isl` / `isl-` | `isl.css` | `isl/island.svg` (site export, animated) |
@@ -29,18 +29,6 @@ Note: GitHub Pages publishes this folder too (it's reachable by URL, not linked)
 
 ## Notes per original
 
-- `ah/ah-compact-figma.svg` is the source artwork, exported from Figma (its only motion
-  is the point of light). The site uses it as is, with IDs and keyframes prefixed `ah-`
-  and the story's classes added on wrapper groups (`.added` steppers, `.todo`/`.done`
-  messages, `.c0`–`.c2` count, `.badge`, `.ok`, `.bar`, `.dot`, `.bob` groceries); the
-  story itself is in `ah.css`. `ah/ah-compact.svg` is the animated export from
-  `index.html`. To update the artwork, export from Figma to `ah-compact-figma.svg` and
-  re-apply the classes.
-- `nrg/home-energy-figma.svg` is the source artwork, exported from Figma. Put it on the
-  page with `python3 assets/covers/nrg/port-figma.py [export.svg]`: it prefixes IDs
-  `nrg-`, restores the phone's story classes, runs the point of light along the
-  redelivery line, turns the turbine blades and rebuilds the pill text (Figma outlines
-  it without the gap before the amount). Then run `export.py`.
 - `isl/island.svg` is no longer the raw Figma export: it is the cover as it is on the
   site, exported from `index.html` with `isl.css` embedded, so it animates when opened in
   a browser (hover the "8" block to slide it). Compared with the original artwork, the
@@ -51,18 +39,43 @@ Note: GitHub Pages publishes this folder too (it's reachable by URL, not linked)
   morphs with SMIL).
   Re-export it after changing the cover. The Figma original is in git history
   (commit 8727804).
-- The two `ah/` files are content-identical to the Figma exports; some gradient
-  definitions were re-wrapped onto fewer lines. A fresh export can replace them.
 
 ## Covers drawn for the site
 
-`wl/`, `pds/`, `xl/`, `nrg/` and `cbk/` hold covers that were drawn in code, so the version on
+`wl/`, `pds/`, `xl/` and `cbk/` hold covers that were drawn in code, so the version on
 the site *is* the original. Each file is that inline SVG exported from `index.html` as a
 standalone SVG, with its cover's stylesheet (and `base.css`, for the shared motion tokens) embedded: open it in a browser and it
 animates as on the site. Edits should go to `index.html` and `assets/css/covers/`, then
 be re-exported here. Note that design tools such as Figma ignore the embedded CSS, so on
 import some parts show in their pre-animation state (for example the Cookbook editor's
 cover boxes and the Data tool's hidden spreadsheet layers).
+
+## Editing a cover in Figma (AH Compact, Home energy app)
+
+These two covers are drawn in Figma. The standalone SVG is the file you edit; the inline
+SVG in `index.html` is the live version.
+
+1. Import `ah/ah-compact.svg` or `nrg/home-energy.svg` into Figma and edit it.
+2. Export the frame as SVG with **Include "id" attribute** checked, over the same file
+   (or anywhere, then pass the path).
+3. Run `python3 assets/covers/import-figma.py ah` (or `nrg`), optionally followed by the
+   export's path. It updates the cover in `index.html` and re-runs `export.py`.
+
+Figma keeps the drawing and the layer names but drops the animation (classes, embedded
+CSS, SMIL, live text). The script restores it by finding layers by name, so **keep the
+names of these layers** (with or without the `ah-`/`nrg-` prefix; Figma's `_2`, `_3`
+suffixes on duplicates are fine):
+
+- AH Compact: `todo` (×2), `done`, `c0`–`c2`, `badge`, `ok`, `bar`, `added` (×2, the
+  steppers in order), `groceries` (every group inside it lifts on hover), `light` (the
+  point of light) and the two lines it runs along, `outbound` then `inbound`.
+- Home energy app: `notif`, `area`, `line`, `halo`, `dot`, `tip`, `prog` (×2), `light`
+  with `supply` then `redelivery`, `blades` (×2, each turns around the `hub` layer next
+  to it), `pill` (×4, each with a `pill_bg` and a `pill_text`).
+
+The pill labels and amounts, and the blades' speeds, are set in the script (`COVERS`),
+not taken from Figma. The script stops with a message if a named layer is missing, and
+leaves `index.html` unchanged.
 
 ## Exporting
 
