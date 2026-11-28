@@ -52,30 +52,9 @@ cover boxes and the Data tool's hidden spreadsheet layers).
 
 ## Editing a cover in Figma (AH Compact, Home energy app)
 
-These two covers are drawn in Figma. The standalone SVG is the file you edit; the inline
-SVG in `index.html` is the live version.
-
-1. Import `ah/ah-compact.svg` or `nrg/home-energy.svg` into Figma and edit it.
-2. Export the frame as SVG with **Include "id" attribute** checked, over the same file
-   (or anywhere, then pass the path).
-3. Run `python3 assets/covers/import-figma.py ah` (or `nrg`), optionally followed by the
-   export's path. It updates the cover in `index.html` and re-runs `export.py`.
-
-Figma keeps the drawing and the layer names but drops the animation (classes, embedded
-CSS, SMIL, live text). The script restores it by finding layers by name, so **keep the
-names of these layers** (with or without the `ah-`/`nrg-` prefix; Figma's `_2`, `_3`
-suffixes on duplicates are fine):
-
-- AH Compact: `todo` (×2), `done`, `c0`–`c2`, `badge`, `ok`, `bar`, `added` (×2, the
-  steppers in order), `groceries` (every group inside it lifts on hover), `light` (the
-  point of light) and the two lines it runs along, `outbound` then `inbound`.
-- Home energy app: `notif`, `area`, `line`, `halo`, `dot`, `tip`, `prog` (×2), `light`
-  with `supply` then `redelivery`, `blades` (×2, each turns around the `hub` layer next
-  to it), `pill` (×4, each with a `pill_bg` and a `pill_text`).
-
-The pill labels and amounts, and the blades' speeds, are set in the script (`COVERS`),
-not taken from Figma. The script stops with a message if a named layer is missing, and
-leaves `index.html` unchanged.
+These two covers are drawn in Figma: edit the standalone SVG in Figma, then run
+`import-figma.py` to put it back on the site with its animation. Steps, the layer names
+to keep and troubleshooting are in [Figma-instruction.md](Figma-instruction.md).
 
 ## Exporting
 
