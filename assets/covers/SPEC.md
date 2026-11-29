@@ -37,7 +37,7 @@ Values marked `--cover-…` live in `assets/css/covers/base.css`.
 - One background hue per tile: a gradient at 32° on the tile, and continuing the drawing's
   bottom edge under the title on tall tiles.
 - **Neighbouring tiles never share a hue family.** Current hues: DesignOps coral, Data tool
-  green, Pantry blue-violet, Home energy peach-to-purple, White label navy-teal, AH blue,
+  green, Pantry blue-violet, Home energy amber-to-crimson, White label navy-teal, AH blue,
   Cookbook beige, Island violet-blue (a vertical gradient, the one exception to 32°).
 - Title and description on the tile are white, and must reach 4.5:1 against the bottom of
   the drawing.

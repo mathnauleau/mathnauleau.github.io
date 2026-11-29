@@ -51,12 +51,12 @@
 
 /* The tile behind the SVG: shows until the SVG is parsed. */
 #project16 {
-  background: linear-gradient(32deg, #FFA28C 0%, #E2679E 55%, #9D62DB 100%);
+  background: linear-gradient(32deg, #FFAE45 0%, #FF6A3D 55%, #E23B5C 100%);
 }
 
 /* As a tall tile: the space under the art continues the drawing's bottom edge */
 .portfolio-item--tall #project16 {
-  background: linear-gradient(90deg, #F48E93 0%, #DA6AA4 55%, #A864D6 100%);
+  background: linear-gradient(90deg, #FF8B41 0%, #F75D46 55%, #E23B5C 100%);
 }
 
 .portfolio-item--tall #project16 .portfolio-title h4,
@@ -358,13 +358,13 @@
                 </g>
                 <defs>
                 <linearGradient id="nrg-paint0_linear_33_798" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#FFA28C" />
-                <stop offset="0.55" stop-color="#E2679E" />
-                <stop offset="1" stop-color="#9D62DB" />
+                <stop stop-color="#FFAE45" />
+                <stop offset="0.55" stop-color="#FF6A3D" />
+                <stop offset="1" stop-color="#E23B5C" />
                 </linearGradient>
                 <radialGradient id="nrg-paint1_radial_33_798" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(400 260) scale(300 300)">
-                <stop stop-color="#FFE3D6" stop-opacity="0.5" />
-                <stop offset="1" stop-color="#FFE3D6" stop-opacity="0" />
+                <stop stop-color="#FFE6B8" stop-opacity="0.55" />
+                <stop offset="1" stop-color="#FFE6B8" stop-opacity="0" />
                 </radialGradient>
                 <linearGradient id="nrg-paint2_linear_33_798" x1="-12" y1="3" x2="-12" y2="548" gradientUnits="userSpaceOnUse">
                 <stop stop-color="#C6EFF3" />
