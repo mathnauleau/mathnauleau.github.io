@@ -2,6 +2,27 @@
 
 A list of all major changes. To update for each release.
 
+## 29.11.2026 - Version 2.7.0
+
+### Added
+
+- Animated SVG covers for the home page projects, replacing the PNG images; they pause when off screen and stay still with reduced motion
+- Cover tooling in `assets/covers/`: standalone exports, a Figma import script with SVGO optimisation, a spec and a README
+
+### Changed
+
+- Header scrolls with the page instead of staying fixed
+- Home page copy, project descriptions and categories updated (EN/FR)
+- The home page downloads about a third less data
+
+### Removed
+
+- Old PNG project images
+
+## 29.11.2026 - Version 2.6.1
+
+- Project pages gain a facts caption, mobile hero images and full EN/FR localization, images are optimised, and Umami replaces Google Analytics and Hotjar.
+
 ## 21.06.2026 - Version 2.09
 
 ### Added
@@ -105,6 +126,30 @@ A list of all major changes. To update for each release.
 - Renamed the CHANGELOG
 - Updated the pull_request_template.md
 - Enabled language switcher on mobile
+
+## 04.02.2025 - Version 2.5.0
+
+- Custom EN/FR localization with JavaScript and JSON files, checked with JSON Lint, plus copy edits (mostly French).
+
+## 01.02.2025 - Version 2.4.1
+
+- A Weglot translation widget for testing, copy edits and new profile images.
+
+## 11.08.2024 - Version 2.4
+
+- The complete portfolio, with new copy, images and a password-protected page, cleaner HTML and CSS, and groundwork for translation.
+
+## 14.04.2024 - Version 2.3
+
+- A clean-up release: design tokens and a style guide page, updated dark theme colours, lazy-loaded images and leaner HTML.
+
+## 05.03.2024 - Version 2.2
+
+- New projects and visual updates.
+
+## 03.12.2023 - Version 2.1
+
+- The first tagged release, launching an additional project with minor visual design changes.
 
 ## Version: 2.00.0
 
