@@ -52,13 +52,14 @@ The `ah-`/`nrg-` prefix and Figma's `_2` suffix on duplicates don't matter.
 - **AH Compact:** `todo` (×2), `done`, `c0`, `c1`, `c2`, `badge`, `ok`, `bar`,
   `added` (×2, milk then tomatoes), `groceries` (each group directly inside lifts on
   hover), `light` and the lines it runs along, `outbound` then `inbound`.
-- **Home energy app:** `notif`, `line`, `area`, `dot`, `halo`, `tip`, `prog` (×2),
-  `light` with `supply` then `redelivery`, `blades` (×2, each turns around the `hub`
-  next to it), `pill` (×4, each with a `pill_bg` and a `pill_text`).
+- **Home energy app:** `line`, `area`, `dot`, `halo`, `tip`, `prog` (×2), `light`
+  with `supply` then `redelivery`, `blades` (×2, each turns around the `hub` next to
+  it), `pill_bg` (×4, the pills' backgrounds: the light fades out behind them).
 
-The pill texts, the blades' speeds and the light's timing are set in `COVERS` at the top
-of `import-figma.py`, not taken from Figma. Pills should only be moved, not rotated or
-scaled.
+A line the light runs along can be drawn in several pieces with the same name (for
+example broken around the pills): the light follows them in order and crosses the gaps.
+The blades' speeds and the light's timing are set in `COVERS` at the top of
+`import-figma.py`, not taken from Figma.
 
 If a layer is missing or can't be read, the script stops with a message and leaves
 `index.html` unchanged. If every layer is reported missing, the export was made without

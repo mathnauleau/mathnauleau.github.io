@@ -232,9 +232,6 @@
                       <text x="109" y="429" text-anchor="middle"
                         font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11"
                         fill="#7FA08D">7</text>
-                      <text x="109" y="471" text-anchor="middle"
-                        font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11"
-                        fill="#7FA08D">8</text>
                     </g>
                     <g class="xc" style="--i:0" opacity="0">
                       <text x="157" y="146" text-anchor="middle"

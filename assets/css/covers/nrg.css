@@ -6,13 +6,13 @@
    solar redelivery going back along the bottom. The turbine blades turn (SMIL rotate);
    one soft point of light delivers energy along the top line (grid to house, 7s), then
    brings it back along the bottom line (house to grid, 7s).
-   The money insights sit in frosted pills in the top corners.
-   On the screen (12s loop, CSS): the week's usage line draws itself against the dashed
-   estimate; as the "New reading" notification slides in (~36%), the line reaches today,
-   the dot and its tooltip appear and the stat bars fill; then it all resets.
+   The top line breaks around the money insights, which sit in frosted pills on either
+   side; the light crosses behind them.
+   On the screen (12s loop, CSS): the week's usage line draws itself up to today against
+   the dashed estimate (~40%), then the dot and its tooltip appear and the stat bars
+   fill; then it all resets.
    Every rule sits in @scope (.nrg); keyframes and SVG IDs use the nrg- prefix.
-   Without motion the point of light and notification are hidden and the chart shows
-   complete. */
+   Without motion the point of light is hidden and the chart shows complete. */
 
 /* The tile behind the SVG: shows until the SVG is parsed. */
 #project16 {
@@ -38,8 +38,6 @@
   }
 
   .rays { animation: nrg-rays var(--cover-ambient) var(--cover-ease) infinite; }
-
-  .notif { animation: nrg-notif var(--cyc) cubic-bezier(0.4, 0, 0.2, 1) infinite; }
 
   /* Chart */
   .line {
@@ -68,22 +66,14 @@
       animation: none !important;
       transition: none !important;
     }
-    .pk, .notif, .halo { display: none; }
+    .pk, .halo { display: none; }
   }
 }
 
-/* Slides down from the island, holds, slides back up */
-@keyframes nrg-notif {
-  0%, 30% { opacity: 0; transform: translateY(-60px); }
-  37%, 60% { opacity: 1; transform: translateY(0); }
-  67%, 100% { opacity: 0; transform: translateY(-60px); }
-}
-
-/* Draws up to yesterday, waits, adds today with the reading, fades for the next take */
+/* Draws the week up to today in one go, holds, fades for the next take */
 @keyframes nrg-line {
   0% { stroke-dashoffset: 1; opacity: 1; }
-  26%, 34% { stroke-dashoffset: 0.17; }
-  42%, 90% { stroke-dashoffset: 0; opacity: 1; }
+  40%, 90% { stroke-dashoffset: 0; opacity: 1; }
   97% { stroke-dashoffset: 0; opacity: 0; }
   100% { stroke-dashoffset: 1; opacity: 0; }
 }
