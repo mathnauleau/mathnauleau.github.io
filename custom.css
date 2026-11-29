@@ -1141,6 +1141,28 @@ section ul li {
   color: var(--signoff-ink-2);
 }
 
+/* Inline links in the intro: underlined so they read as links on the navy band */
+.signoff__intro a {
+  color: var(--signoff-ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: rgba(255, 255, 255, 0.4);
+  transition: color var(--transition-normal), text-decoration-color var(--transition-normal);
+}
+
+.signoff__intro a:hover {
+  color: #799fff;
+  text-decoration-color: currentColor;
+}
+
+.signoff__intro a:focus-visible {
+  outline: 2px solid #799fff;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
 .signoff__actions {
   display: flex;
   flex-wrap: wrap;
