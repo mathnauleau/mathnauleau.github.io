@@ -9,12 +9,12 @@
 
 /* The tile behind the SVG: shows until the SVG is parsed. */
 #project10 {
-  background: linear-gradient(32deg, #FFABC1 0%, #FF584E 100%);
+  background: linear-gradient(32deg, #F26B7A 0%, #D42A45 100%);
 }
 
 /* As a tall tile: the space under the art continues the drawing's bottom edge */
 .portfolio-item--tall #project10 {
-  background: linear-gradient(90deg, #E5566A 0%, #FF584E 100%);
+  background: linear-gradient(90deg, #EA596B 0%, #D42A45 100%);
 }
 
 .portfolio-item--tall #project10 .portfolio-title h4 {
