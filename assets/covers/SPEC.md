@@ -64,8 +64,9 @@ Values marked `--cover-…` live in `assets/css/covers/base.css`.
 - Ambient motion stays at or under 8 units and is out of step between elements.
 - **Travel along a path** (a light running along a line, a dot along a connection) is
   not limited to 8 units; its loop is a whole multiple of `--cover-ambient`, with starts
-  spaced evenly (DesignOps: 4 × 7s, starts 7s apart; Home energy app and AH Compact: one
-  light, 7s out along the top line and 7s back along the bottom one).
+  spaced evenly (DesignOps: 4 × 7s, starts 7s apart; Home energy app: one light, 7s out
+  along the top line and 7s back along the bottom one; AH Compact has the same light,
+  hidden for now).
 - No springy overshoot except the single `--cover-ease-pop`.
 - **Reduced motion:** every CSS animation stops (`animation: none`), and the cover shows its
   **finished state** (the end of the story), never a blank or half-drawn one. SMIL
@@ -108,6 +109,6 @@ restores their animation. See the [README](README.md).
 | Pantry | ✅ 7s ambient, staggered | ✅ | ✅ cards lift 6px | ✅ (card labels start to fade) | ✅ | ❌ nav text | Caret blinks at 1s (UI convention) |
 | Home energy app | ✅ 12s (+ 2 × 7s travel) | ✅ | ❌ none | ⚠️ bottom labels and stat tiles fade | ✅ | ❌ 11-unit labels | 130 KB |
 | White label | ✅ 12s (+ 7s ambient) | ⚠️ knob and lift overshoot | ⚠️ lifts 12px, every screen | ✅ | ✅ | ⚠️ | 57 KB |
-| AH Compact | ✅ 12s story (+ 2 × 7s travel) | ✅ one pop | ✅ groceries lift 6px | ✅ | ⚠️ flat UI phone with illustrated groceries in front | ✅ | 189 KB; product cards to follow a reference layout |
+| AH Compact | ✅ 12s story (travel light hidden) | ✅ one pop | ✅ groceries lift 6px | ✅ | ⚠️ flat UI phone with illustrated groceries in front | ✅ | 189 KB; product cards to follow a reference layout |
 | Cookbook.md | ❌ 16s | ⚠️ card lift overshoot | ✅ lifts 6px | ✅ | ✅ flat tart | ✅ | |
 | Island | ✅ ambient only | ✅ | ✅ exception | ✅ | ✅ | — | 85 KB; foam is SMIL (paused by covers.js under reduced motion) |

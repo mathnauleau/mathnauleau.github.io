@@ -9,6 +9,7 @@
    Behind the phone, the cycle: a rounded square with an Order and a Delivered node and
    a single soft point of light going round (Order → Delivered over the top, back along
    the bottom), SMIL along the line itself, 7s per half (import-figma.py builds it).
+   The point of light is hidden for now (see .dot below).
    Artwork from Figma (edited from assets/covers/ah/ah-compact.svg), put on the page by
    assets/covers/import-figma.py, which adds the story's classes.
    The phone is the shared frame (assets/covers/SPEC.md); six of the original grocery
@@ -71,6 +72,9 @@
     animation: ah-ok var(--cyc) var(--cover-ease) infinite;
   }
 
+  /* The point of light around the cycle is hidden for now (still in the artwork and
+     animated by import-figma.py); delete this rule to bring it back. */
+  .dot { display: none; }
 
   /* Groceries: still; they only move on hover */
   .bob {
