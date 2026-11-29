@@ -39,8 +39,9 @@ Edit the cover's inline SVG in `index.html` and its stylesheet, then run `export
 2. Export the frame as **SVG** with **Include "id" attribute** checked, over the same
    file.
 3. Run `python3 assets/covers/import-figma.py ah` (or `nrg`). If the export is saved
-   somewhere else, add its path. The script updates `index.html` and re-runs
-   `export.py`.
+   somewhere else, add its path. The script optimises the export with SVGO (settings in
+   `svgo.config.mjs`; it needs Node and skips this step with a warning without it),
+   updates `index.html` and re-runs `export.py`.
 
 Figma ignores the embedded CSS and animations, so the cover shows every state at once
 (for example AH's three basket counts overlap), and the point of light is invisible.

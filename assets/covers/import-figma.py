@@ -16,6 +16,8 @@ on are listed per cover in COVERS below; keep their names when you edit. A layer
 can keep the cover's prefix (nrg-halo) and Figma's suffix for duplicates (prog_2).
 
 Each run:
+  - optimises the export with SVGO (svgo.config.mjs: shorter numbers and path data,
+    every ID, group and class kept; needs Node, skipped with a warning otherwise);
   - drops Figma's <style>, any old classes and animations (so a second run is a no-op);
   - prefixes every ID and url(#...) reference with the cover's prefix (no clashes on
     the page; an existing prefix is not doubled);
@@ -32,6 +34,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -92,7 +95,17 @@ def X(name):
     return f'{{{NS}}}{name}'
 
 
-root = ET.parse(SRC).getroot()
+# 0. Optimise the export with SVGO first (shorter numbers and path data; the settings in
+# svgo.config.mjs keep every ID, group and class). Needs Node (npx); skipped otherwise.
+SVGO = ['npx', '--yes', 'svgo@3.3.2', '--config', os.path.join(ROOT, 'assets/covers/svgo.config.mjs')]
+with tempfile.TemporaryDirectory() as tmp:
+    optimised = os.path.join(tmp, 'cover.svg')
+    try:
+        subprocess.run(SVGO + ['-q', '-i', SRC, '-o', optimised], check=True, capture_output=True, timeout=180)
+        root = ET.parse(optimised).getroot()
+    except (OSError, subprocess.SubprocessError) as err:
+        print(f'{P}: SVGO skipped ({err.__class__.__name__}); the cover is imported unoptimised', flush=True)
+        root = ET.parse(SRC).getroot()
 
 
 def parents():
@@ -255,39 +268,125 @@ def ctm(e):
     return m
 
 
+def arc(p0, rx, ry, rot, large, sweep, p1):
+    """An elliptical arc as cubic segments (SVG spec, appendix F.6)."""
+    (x1, y1), (x2, y2) = p0, p1
+    if (x1, y1) == (x2, y2):
+        return []
+    rx, ry = abs(rx), abs(ry)
+    if not rx or not ry:
+        return [('L', p0, p1)]
+    phi = math.radians(rot)
+    cos, sin = math.cos(phi), math.sin(phi)
+    dx, dy = (x1 - x2) / 2, (y1 - y2) / 2
+    xp, yp = cos * dx + sin * dy, -sin * dx + cos * dy
+    lam = (xp / rx) ** 2 + (yp / ry) ** 2
+    if lam > 1:
+        rx, ry = rx * math.sqrt(lam), ry * math.sqrt(lam)
+    num = rx * rx * ry * ry - rx * rx * yp * yp - ry * ry * xp * xp
+    co = math.sqrt(max(0.0, num / (rx * rx * yp * yp + ry * ry * xp * xp)))
+    if large == sweep:
+        co = -co
+    cxp, cyp = co * rx * yp / ry, -co * ry * xp / rx
+    cx, cy = cos * cxp - sin * cyp + (x1 + x2) / 2, sin * cxp + cos * cyp + (y1 + y2) / 2
+
+    def angle(ux, uy, vx, vy):
+        a = math.atan2(ux * vy - uy * vx, ux * vx + uy * vy)
+        return a
+
+    t1 = angle(1, 0, (xp - cxp) / rx, (yp - cyp) / ry)
+    dt = angle((xp - cxp) / rx, (yp - cyp) / ry, (-xp - cxp) / rx, (-yp - cyp) / ry)
+    if not sweep and dt > 0:
+        dt -= 2 * math.pi
+    elif sweep and dt < 0:
+        dt += 2 * math.pi
+    n = max(1, math.ceil(abs(dt) / (math.pi / 2) - 1e-9))
+    step = dt / n
+    k = 4 / 3 * math.tan(step / 4)
+
+    def at(t, dist=0.0):
+        ex, ey = rx * (math.cos(t) - dist * math.sin(t)), ry * (math.sin(t) + dist * math.cos(t))
+        return (cos * ex - sin * ey + cx, sin * ex + cos * ey + cy)
+
+    out, prev = [], p0
+    for j in range(n):
+        a, b = t1 + j * step, t1 + (j + 1) * step
+        end = p1 if j == n - 1 else at(b)
+        out.append(('C', prev, at(a, k), at(b, -k), end))
+        prev = end
+    return out
+
+
 def segments(d):
-    """Absolute segments of a path: ('L', p0, p1) or ('C', p0, c1, c2, p1)."""
-    toks = re.findall(r'[A-Za-z]|-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?', d)
-    out, i, cmd, x, y, sx, sy = [], 0, None, 0.0, 0.0, 0.0, 0.0
-    while i < len(toks):
-        if toks[i].isalpha():
-            cmd = toks[i]
-            i += 1
-        rel, up = cmd.islower(), cmd.upper()
-        if up == 'Z':
-            out.append(('L', (x, y), (sx, sy)))
-            x, y = sx, sy
-            continue
-        n = {'M': 2, 'L': 2, 'H': 1, 'V': 1, 'C': 6}.get(up)
-        if n is None:
+    """Absolute segments of a path: ('L', p0, p1) or ('C', p0, c1, c2, p1). Reads every
+    SVG path command; arcs and quadratic curves come back as cubic segments."""
+    num = re.compile(r'\s*,?\s*(-?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)')
+    flag = re.compile(r'\s*,?\s*([01])')
+    out, pos, cmd = [], 0, None
+    x = y = sx = sy = 0.0
+    last_c = last_q = None  # previous control point, for S and T
+
+    def read(pattern):
+        nonlocal pos
+        m = pattern.match(d, pos)
+        if not m:
+            sys.exit(f'{P}: could not read path data near "{d[pos:pos + 20]}"')
+        pos = m.end()
+        return float(m.group(1))
+
+    while True:
+        m = re.compile(r'\s*,?\s*([A-Za-z])').match(d, pos)
+        if m:
+            cmd, pos = m.group(1), m.end()
+        elif not num.match(d, pos):
+            break
+        if cmd is None or cmd.upper() not in 'MLHVCSQTAZ':
             sys.exit(f'{P}: unsupported path command {cmd}')
-        v = [float(q) for q in toks[i:i + n]]
-        i += n
-        if up == 'H':
-            v = [v[0] + (x if rel else 0), y]
-        elif up == 'V':
-            v = [x, v[0] + (y if rel else 0)]
-        elif rel:
-            v = [q + (x if k % 2 == 0 else y) for k, q in enumerate(v)]
-        if up == 'M':
-            x, y = sx, sy = v
-            cmd = 'l' if rel else 'L'
+        rel, up = cmd.islower(), cmd.upper()
+        ox, oy = (x, y) if rel else (0.0, 0.0)
+        if up == 'Z':
+            if (x, y) != (sx, sy):
+                out.append(('L', (x, y), (sx, sy)))
+            x, y, last_c, last_q = sx, sy, None, None
+            if not re.compile(r'\s*,?\s*[A-Za-z]').match(d, pos) and num.match(d, pos):
+                cmd = 'l' if rel else 'L'
             continue
-        if up == 'C':
-            out.append(('C', (x, y), (v[0], v[1]), (v[2], v[3]), (v[4], v[5])))
-        else:
-            out.append(('L', (x, y), (v[0], v[1])))
-        x, y = v[-2], v[-1]
+        if up == 'M':
+            x, y = read(num) + ox, read(num) + oy
+            sx, sy = x, y
+            cmd = 'l' if rel else 'L'
+            last_c = last_q = None
+            continue
+        if up in 'LHV':
+            nx = read(num) + ox if up in 'LH' else x
+            ny = read(num) + oy if up in 'LV' else y
+            out.append(('L', (x, y), (nx, ny)))
+            x, y, last_c, last_q = nx, ny, None, None
+        elif up in 'CS':
+            if up == 'C':
+                c1 = (read(num) + ox, read(num) + oy)
+            else:
+                c1 = (2 * x - last_c[0], 2 * y - last_c[1]) if last_c else (x, y)
+            c2 = (read(num) + ox, read(num) + oy)
+            p1 = (read(num) + ox, read(num) + oy)
+            out.append(('C', (x, y), c1, c2, p1))
+            (x, y), last_c, last_q = p1, c2, None
+        elif up in 'QT':
+            if up == 'Q':
+                q = (read(num) + ox, read(num) + oy)
+            else:
+                q = (2 * x - last_q[0], 2 * y - last_q[1]) if last_q else (x, y)
+            p1 = (read(num) + ox, read(num) + oy)
+            c1 = (x + 2 / 3 * (q[0] - x), y + 2 / 3 * (q[1] - y))
+            c2 = (p1[0] + 2 / 3 * (q[0] - p1[0]), p1[1] + 2 / 3 * (q[1] - p1[1]))
+            out.append(('C', (x, y), c1, c2, p1))
+            (x, y), last_q, last_c = p1, q, None
+        else:  # A
+            rx, ry, rot = read(num), read(num), read(num)
+            large, sweep = int(read(flag)), int(read(flag))
+            p1 = (read(num) + ox, read(num) + oy)
+            out += arc((x, y), rx, ry, rot, large, sweep, p1)
+            (x, y), last_c, last_q = p1, None, None
     return out
 
 
