@@ -25,7 +25,7 @@ Values marked `--cover-…` live in `assets/css/covers/base.css`.
 - Never mix rendering styles inside one cover (for example a realistic device with flat
   illustrations, or a photo inside flat UI).
 - **Device frames** are shared, never redrawn:
-  - **Window:** 660 × 400 at (70, 55), radius 20, title bar with three dots (Data tool,
+  - **Window:** 660 × 400 at (70, 70), the same margin on the top and sides, radius 20, title bar with three dots (Data tool,
     Pantry).
   - **Phone:** 300 × 590 at `translate(248 40)`; frame and side buttons white at 40%,
     bezel `#2B2E35` (288 × 578, radius 52, inset 6), screen 276 wide, radius 48, inset 12;

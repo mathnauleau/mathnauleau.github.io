@@ -193,7 +193,7 @@
                   </clipPath>
                 </defs>
                 <rect class="bg" width="800" height="500" fill="url(#xl-bg)" />
-                <g class="win" clip-path="url(#xl-win)" transform="translate(0 -15)">
+                <g class="win" clip-path="url(#xl-win)">
                   <rect x="70" y="70" width="660" height="401" fill="#EAF5EE" />
                   <circle cx="96" cy="90" r="4.5" fill="#BFD6C8" />
                   <circle cx="112" cy="90" r="4.5" fill="#BFD6C8" />
