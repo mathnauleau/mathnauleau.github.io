@@ -148,7 +148,7 @@ hr {
 /* Header content styles */
 .header-content {
   background-color: var(--color-background);
-  padding: 8px 16px;
+  padding: 16px;
 }
 
 .header-scrolled .header-content {
@@ -651,7 +651,8 @@ section.portfolio {
   color: var(--color-brand-primary);
   text-transform: none;
   text-align: center;
-  margin: calc(100px + var(--space-xlarge) + var(--space-40) + 20px) 0 var(--space-small);
+  margin: calc(100px + var(--space-xlarge) + var(--space-40) + 20px) 0
+    var(--space-small);
 }
 
 /* Tagline under the title; it now carries the gap down to the image */
