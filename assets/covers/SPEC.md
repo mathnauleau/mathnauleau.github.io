@@ -37,7 +37,8 @@ Values marked `--cover-…` live in `assets/css/covers/base.css`.
 - One background hue per tile: a gradient at 32° on the tile, and continuing the drawing's
   bottom edge under the title on tall tiles.
 - **Neighbouring tiles never share a hue family.** Current hues: DesignOps coral, Data tool
-  green, Pantry blue-violet, Home energy gold-to-purple, White label navy-teal, AH blue.
+  green, Pantry blue-violet, Home energy peach-to-purple, White label navy-teal, AH blue,
+  Cookbook beige, Island violet-blue (a vertical gradient, the one exception to 32°).
 - Title and description on the tile are white, and must reach 4.5:1 against the bottom of
   the drawing.
 
@@ -63,7 +64,8 @@ Values marked `--cover-…` live in `assets/css/covers/base.css`.
 - Ambient motion stays at or under 8 units and is out of step between elements.
 - **Travel along a path** (a light running along a line, a dot along a connection) is
   not limited to 8 units; its loop is a whole multiple of `--cover-ambient`, with starts
-  spaced evenly (DesignOps: 4 × 7s, starts 7s apart; Home energy app: 7s).
+  spaced evenly (DesignOps: 4 × 7s, starts 7s apart; Home energy app and AH Compact: one
+  light, 7s out along the top line and 7s back along the bottom one).
 - No springy overshoot except the single `--cover-ease-pop`.
 - **Reduced motion:** every CSS animation stops (`animation: none`), and the cover shows its
   **finished state** (the end of the story), never a blank or half-drawn one. SMIL
@@ -84,13 +86,16 @@ Values marked `--cover-…` live in `assets/css/covers/base.css`.
   it scrolls back in. New covers need nothing extra, as long as they sit in
   `.portfolio-wrap > svg`.
 - No blur filters or `mix-blend-mode` on elements that animate.
-- Inline SVG budget: about 30 KB per cover. Larger artwork (Island, AH groceries) should be
-  simplified or moved to an external file.
+- Inline SVG budget: about 30 KB per cover. Over budget today: AH Compact (189 KB, mostly the
+  groceries), Home energy app (130 KB), Island (85 KB) and White label (57 KB); simplify
+  the artwork or move it to an external file.
 
 ## 8. Export
 
-Each cover has a standalone copy in `assets/covers/<prefix>/` with its stylesheet embedded
-(see the README). Re-export after every change.
+Each cover has a standalone copy in `assets/covers/<prefix>/` with its stylesheet embedded,
+written by `export.py`: re-export after every change. Covers drawn in Figma (AH Compact,
+Home energy app) are edited from that copy and brought back with `import-figma.py`, which
+restores their animation. See the [README](README.md).
 
 ## Where the covers stand today
 
@@ -101,8 +106,8 @@ Each cover has a standalone copy in `assets/covers/<prefix>/` with its styleshee
 | DesignOps | ✅ ambient + travel (4 × 7s) | ✅ | ✅ toggle (exception) | ✅ | ✅ | ✅ | Wordmark repeats the tile title |
 | Data tool | ✅ 12s | ✅ one pop | ✅ window lifts 6px | ✅ | ✅ | ⚠️ | |
 | Pantry | ✅ 7s ambient, staggered | ✅ | ✅ cards lift 6px | ✅ (card labels start to fade) | ✅ | ❌ nav text | Caret blinks at 1s (UI convention) |
-| Home energy app | ✅ 12s (+ 7s travel) | ✅ | ❌ none | ⚠️ bottom labels and stat tiles fade | ✅ | ❌ 11-unit labels | |
-| White label | ✅ 12s (+ 7s ambient) | ⚠️ knob and lift overshoot | ⚠️ lifts 12px, every screen | ✅ | ✅ | ⚠️ | |
-| AH Compact | ✅ 12s story + 7s ambient | ✅ one pop | ✅ groceries lift 6px | ✅ | ⚠️ flat UI phone with illustrated groceries in front | ✅ | Product cards to follow a reference layout |
+| Home energy app | ✅ 12s (+ 2 × 7s travel) | ✅ | ❌ none | ⚠️ bottom labels and stat tiles fade | ✅ | ❌ 11-unit labels | 130 KB |
+| White label | ✅ 12s (+ 7s ambient) | ⚠️ knob and lift overshoot | ⚠️ lifts 12px, every screen | ✅ | ✅ | ⚠️ | 57 KB |
+| AH Compact | ✅ 12s story (+ 2 × 7s travel) | ✅ one pop | ✅ groceries lift 6px | ✅ | ⚠️ flat UI phone with illustrated groceries in front | ✅ | 189 KB; product cards to follow a reference layout |
 | Cookbook.md | ❌ 16s | ⚠️ card lift overshoot | ✅ lifts 6px | ✅ | ✅ flat tart | ✅ | |
-| Island | ✅ ambient only | ✅ | ✅ exception | ✅ | ✅ | — | 88 KB; foam is SMIL (paused by covers.js under reduced motion) |
+| Island | ✅ ambient only | ✅ | ✅ exception | ✅ | ✅ | — | 85 KB; foam is SMIL (paused by covers.js under reduced motion) |
