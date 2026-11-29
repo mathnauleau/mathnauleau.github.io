@@ -189,12 +189,12 @@
                     <stop offset="1" stop-color="#21A366" stop-opacity="0" />
                   </linearGradient>
                   <clipPath id="xl-win">
-                    <rect x="70" y="70" width="660" height="401" rx="20" />
+                    <rect x="70" y="70" width="660" height="386" rx="20" />
                   </clipPath>
                 </defs>
                 <rect class="bg" width="800" height="500" fill="url(#xl-bg)" />
                 <g class="win" clip-path="url(#xl-win)">
-                  <rect x="70" y="70" width="660" height="401" fill="#EAF5EE" />
+                  <rect x="70" y="70" width="660" height="386" fill="#EAF5EE" />
                   <circle cx="96" cy="90" r="4.5" fill="#BFD6C8" />
                   <circle cx="112" cy="90" r="4.5" fill="#BFD6C8" />
                   <circle cx="128" cy="90" r="4.5" fill="#BFD6C8" />

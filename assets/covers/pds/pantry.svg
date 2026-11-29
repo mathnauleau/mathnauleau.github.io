@@ -148,12 +148,12 @@
                     <stop offset="1" stop-color="#1789C4" />
                   </linearGradient>
                   <clipPath id="pds-win">
-                    <rect x="70" y="70" width="660" height="401" rx="20" />
+                    <rect x="70" y="70" width="660" height="386" rx="20" />
                   </clipPath>
                 </defs>
                 <rect class="bg" width="800" height="500" fill="url(#pds-bg)" />
                 <g clip-path="url(#pds-win)">
-                  <rect x="70" y="70" width="660" height="401" fill="#EDF3FC" />
+                  <rect x="70" y="70" width="660" height="386" fill="#EDF3FC" />
                   <circle cx="96" cy="90" r="4.5" fill="#C3D3EA" />
                   <circle cx="112" cy="90" r="4.5" fill="#C3D3EA" />
                   <circle cx="128" cy="90" r="4.5" fill="#C3D3EA" />
