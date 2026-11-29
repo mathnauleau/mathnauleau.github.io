@@ -135,7 +135,11 @@ hr {
   transition: none;
 }
 
+/* The open mobile menu must sit above everything on the page. The header's own
+   z-index (997) has no effect because the header isn't positioned, so set it
+   here, above .back-to-top (900). */
 .overlay {
+  z-index: 999;
   background-color: #030404ed;
 }
 
@@ -329,9 +333,7 @@ hr {
   .portfolio-project-nav:hover,
   .btn-custom:hover i,
   .btn-custom2:hover i,
-  .btn-custom:hover,
   .project-nav .prev-next:hover,
-  .back-to-top:hover,
   .footer-social .social-links:hover {
     /* Reset hover effects on mobile */
     transform: none !important;
@@ -749,7 +751,12 @@ section ul li {
 .about p {
   font: var(--font-body-regular);
   color: var(--color-text-secondary);
-  margin: 0 0 var(--space-large) 0;
+  margin: 0 0 var(--space-small) 0;
+}
+
+/* Extra room between the last paragraph and the Get in touch button */
+.about .content p:last-of-type {
+  margin-bottom: var(--space-large);
 }
 
 .about img {
