@@ -135,7 +135,11 @@ hr {
   transition: none;
 }
 
+/* The open mobile menu must sit above everything on the page. The header's own
+   z-index (997) has no effect because the header isn't positioned, so set it
+   here, above .back-to-top (900). */
 .overlay {
+  z-index: 999;
   background-color: #030404ed;
 }
 
@@ -752,7 +756,7 @@ section ul li {
 
 /* Extra room between the last paragraph and the Get in touch button */
 .about .content p:last-of-type {
-  margin-bottom: var(--space-medium);
+  margin-bottom: var(--space-large);
 }
 
 .about img {
