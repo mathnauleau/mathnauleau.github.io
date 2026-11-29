@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Design exploration for the home page "Want to work together?" section (not linked from the site).
+     Published for review at https://claude.ai/artifact/AkcHdiDUwTWCjX1rEyj9i1 -->
+<title>Work Together Section</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@300;400;500;700&display=swap">
+<style>
+/* Layout: a review sheet. Each option sits in a "site frame" that mimics the home page
+   footer area, and resizes to phone width with the toggle (container queries). */
+:root {
+  --page: #f4f6fb;          /* review sheet ground */
+  --site: #ffffff;          /* the site's own background */
+  --ink: #0c1527;           /* --color-text-primary */
+  --ink-2: #3e4e65;         /* --color-text-secondary */
+  --line: #d4dae8;          /* --color-neutral-200 */
+  --accent: #3f75ff;        /* --color-brand-accent / action */
+  --accent-press: #2753c1;
+  --soft: #e8ecf5;          /* --color-neutral-100 */
+  --card-a: #f1f1f1;        /* today's gradient */
+  --card-b: #daecff;
+  --bubble-in: #c9d6ff;     /* the light bubble in contact.png */
+  --navy: #0c1527;          /* sign-off band */
+  --navy-ink: #ffffff;
+  --navy-ink-2: #b0bbce;
+  --font-display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r-m: 8px;  --r-xl: 24px;  --r-xxl: 32px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #0f1724; --site: #141e2e; --ink: #ffffff; --ink-2: #d4dae8; --line: #28384f;
+    --accent: #3f75ff; --accent-press: #799fff; --soft: #1d2a40;
+    --card-a: #1a2639; --card-b: #1d3256; --bubble-in: #34466b;
+    --navy: #0a1120; --navy-ink: #ffffff; --navy-ink-2: #8c9ab2; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --page: #0f1724; --site: #141e2e; --ink: #ffffff; --ink-2: #d4dae8; --line: #28384f;
+  --accent: #3f75ff; --accent-press: #799fff; --soft: #1d2a40;
+  --card-a: #1a2639; --card-b: #1d3256; --bubble-in: #34466b;
+  --navy: #0a1120; --navy-ink: #ffffff; --navy-ink-2: #8c9ab2; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--page); color: var(--ink); font: 300 16px/1.5 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 72px;
+}
+.sheet { max-width: 1180px; margin: 0 auto; display: grid; gap: 56px; }
+header.intro { display: grid; gap: 12px; max-width: 68ch; }
+.eyebrow { font: 700 12px/1 var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font: 700 clamp(28px, 4vw, 40px)/1.15 var(--font-display); margin: 0; text-wrap: balance; }
+.intro p { margin: 0; color: var(--ink-2); }
+
+.toggle { display: inline-flex; gap: 4px; padding: 4px; background: var(--soft); border-radius: 999px; width: fit-content; }
+.toggle button {
+  font: 500 14px/1 var(--font-body); color: var(--ink-2); background: transparent; border: 0;
+  padding: 10px 16px; border-radius: 999px; cursor: pointer;
+}
+.toggle button[aria-pressed="true"] { background: var(--site); color: var(--ink); box-shadow: 0 1px 3px rgba(12,21,39,.12); }
+.toggle button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+section.option { display: grid; gap: 16px; }
+.option-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; }
+.option-head h2 { font: 700 22px/1.3 var(--font-display); margin: 0; }
+.tag { font: 500 12px/1 var(--font-body); padding: 6px 10px; border-radius: 999px; background: var(--soft); color: var(--ink-2); }
+.tag.rec { background: var(--accent); color: #fff; }
+.note { margin: 0; color: var(--ink-2); max-width: 70ch; }
+.note b { font-weight: 500; color: var(--ink); }
+
+/* The frame standing in for the site */
+.frame {
+  background: var(--site); border: 1px solid var(--line); border-radius: 16px;
+  padding: 48px 32px; container-type: inline-size; margin: 0 auto; width: 100%;
+  transition: max-width .3s ease;
+}
+.phone .frame { max-width: 390px; padding: 32px 16px; }
+
+/* Shared site pieces */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+  font: 500 16px/1 var(--font-body); padding: 16px 24px; border-radius: var(--r-m);
+  color: #fff; background: var(--accent); box-shadow: 0 5px 25px rgba(65,84,241,.3);
+  transition: background .3s;
+}
+.btn:hover { background: var(--accent-press); }
+.link { display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+  font: 500 16px/1 var(--font-body); padding: 16px 8px; color: var(--accent); }
+.btn svg, .link svg { width: 18px; height: 18px; flex: none; transition: transform .3s; }
+.btn:hover svg, .link:hover svg { transform: translateX(4px); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+
+/* 0. Today */
+.today { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: center;
+  padding: 30px; border-radius: var(--r-xl); background: linear-gradient(55deg, var(--card-a), var(--card-b)); }
+.today h3 { font: 700 32px/1.3 var(--font-display); margin: 0 0 8px; }
+.today p { margin: 0 0 24px; }
+.today .art { width: 100%; max-width: 220px; aspect-ratio: 1; margin: auto; }
+@container (max-width: 640px) { .today { grid-template-columns: 1fr; } .today .art { max-width: 140px; } }
+
+/* A. Conversation */
+.convo { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center;
+  padding: 56px; border-radius: var(--r-xxl); background: linear-gradient(55deg, var(--card-a), var(--card-b)); }
+.convo h3 { font: 700 clamp(32px, 5cqi, 48px)/1.1 var(--font-display); margin: 0 0 16px; text-wrap: balance; letter-spacing: -.01em; }
+.convo p { margin: 0 0 32px; font-size: 18px; color: var(--ink-2); max-width: 36ch; }
+.chat { display: grid; gap: 12px; align-content: center; min-height: 230px; }
+.bubble { max-width: 85%; padding: 14px 18px; border-radius: 22px; font: 400 15px/1.4 var(--font-body); }
+.bubble.them { background: var(--site); color: var(--ink); border-bottom-left-radius: 6px; justify-self: start; box-shadow: 0 2px 10px rgba(12,21,39,.06); }
+.bubble.me { background: var(--accent); color: #fff; border-bottom-right-radius: 6px; justify-self: end; }
+.bubble.typing { display: inline-flex; gap: 6px; padding: 16px 18px; background: var(--bubble-in); justify-self: end; border-bottom-right-radius: 6px; }
+.bubble.typing i { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: dot 1.2s ease-in-out infinite; }
+.bubble.typing i:nth-child(2) { animation-delay: .15s; } .bubble.typing i:nth-child(3) { animation-delay: .3s; }
+/* Starts mid-loop (-6s): the first frame already shows the whole exchange */
+.chat > * { animation: beat 12s cubic-bezier(.4,0,.2,1) -6s infinite both; }
+.chat > :nth-child(1) { --in: 4%; }
+.chat > :nth-child(2) { animation-name: beat-typing; }
+.chat > :nth-child(3) { animation-name: beat-late; }
+@keyframes beat { 0%, 2% { opacity: 0; transform: translateY(8px); } 6%, 90% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }
+@keyframes beat-typing { 0%, 18% { opacity: 0; transform: translateY(8px); } 22%, 40% { opacity: 1; transform: none; } 43%, 100% { opacity: 0; transform: none; height: 0; padding-block: 0; margin-top: -12px; } }
+@keyframes beat-late { 0%, 42% { opacity: 0; transform: translateY(8px); } 47%, 90% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }
+@keyframes dot { 0%, 60%, 100% { transform: translateY(0); opacity: .7; } 30% { transform: translateY(-4px); opacity: 1; } }
+@container (max-width: 760px) {
+  .convo { grid-template-columns: 1fr; padding: 32px 24px; gap: 32px; }
+  .chat { min-height: 0; order: -1; }
+  .convo p { font-size: 16px; }
+}
+
+/* B. Sign-off */
+.signoff { background: var(--navy); color: var(--navy-ink); border-radius: var(--r-xxl); padding: 72px 56px 40px;
+  display: grid; gap: 40px; }
+.signoff h3 { font: 800 clamp(40px, 9cqi, 104px)/.95 var(--font-display); margin: 0; letter-spacing: -.02em; text-wrap: balance; }
+.signoff h3 em { font-style: normal; color: #799fff; }
+.signoff .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: end; }
+.signoff p { margin: 0; color: var(--navy-ink-2); font-size: 18px; max-width: 36ch; }
+.signoff .link { color: #fff; }
+.signoff .meta { border-top: 1px solid rgba(255,255,255,.14); padding-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 24px;
+  font: 400 14px/1.4 var(--font-body); color: var(--navy-ink-2); font-variant-numeric: tabular-nums; }
+.signoff .meta b { color: #fff; font-weight: 500; }
+.live { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #1FA36A; margin-right: 8px; vertical-align: 1px; }
+@container (max-width: 640px) { .signoff { padding: 40px 24px 24px; gap: 28px; } .signoff p { font-size: 16px; } }
+
+/* C. Ways in */
+.ways { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; align-items: start; padding-block: 16px; }
+.ways h3 { font: 700 clamp(28px, 4.2cqi, 40px)/1.15 var(--font-display); margin: 0 0 12px; text-wrap: balance; }
+.ways p { margin: 0; color: var(--ink-2); max-width: 34ch; }
+.ways ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.ways li a { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 22px 4px; border-bottom: 1px solid var(--line);
+  text-decoration: none; color: var(--ink); transition: padding .3s cubic-bezier(.4,0,.2,1), background .3s; }
+.ways li a:hover { padding-left: 16px; background: var(--soft); }
+.ways .what { font: 700 20px/1.3 var(--font-display); }
+.ways .why { grid-column: 1; font-size: 15px; color: var(--ink-2); }
+.ways .arrow { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--accent); }
+.ways .arrow svg { width: 22px; height: 22px; transition: transform .3s; }
+.ways li a:hover .arrow svg { transform: translateX(4px); }
+@container (max-width: 700px) { .ways { grid-template-columns: 1fr; gap: 24px; } }
+
+.verdict { background: var(--site); border: 1px solid var(--line); border-radius: 16px; padding: 24px 28px; display: grid; gap: 8px; }
+.verdict h2 { font: 700 20px/1.3 var(--font-display); margin: 0; }
+.verdict p { margin: 0; color: var(--ink-2); max-width: 75ch; }
+
+@media (prefers-reduced-motion: reduce) {
+  .chat > *, .bubble.typing i { animation: none !important; }
+  .chat > :nth-child(2) { display: none; }
+  .frame { transition: none; }
+}
+</style>
+</head>
+<body>
+<div class="sheet" id="sheet">
+  <header class="intro">
+    <span class="eyebrow">Home page · footer section</span>
+    <h1>Three ways to ask “Want to work together?”</h1>
+    <p>Today’s section, then three directions built with the site’s own type, colours and buttons. The copy stays as it is in <code>en.json</code>. Switch to phone width to see how each one stacks.</p>
+    <div class="toggle" role="group" aria-label="Preview width">
+      <button type="button" id="w-desk" aria-pressed="true">Desktop</button>
+      <button type="button" id="w-phone" aria-pressed="false">Phone</button>
+    </div>
+  </header>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-in" viewBox="0 0 16 16"><path fill="currentColor" d="M0 1.15C0 .52.53 0 1.18 0h13.64C15.47 0 16 .52 16 1.15v13.7c0 .63-.53 1.15-1.18 1.15H1.18C.53 16 0 15.48 0 14.85zM4.94 13.4V6.17H2.54v7.23zM3.74 5.18c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.35-1.25s-1.37.54-1.37 1.25c0 .7.52 1.25 1.34 1.25zm4.91 8.22V9.36c0-.22.02-.43.08-.58.17-.43.57-.88 1.23-.88.87 0 1.21.66 1.21 1.63v3.87h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.29 0-1.86.71-2.18 1.21V6.17h-2.4c.03.68 0 7.23 0 7.23z"/></symbol>
+  </svg>
+
+  <section class="option" aria-labelledby="o0">
+    <div class="option-head"><h2 id="o0">Today</h2><span class="tag">For reference</span></div>
+    <div class="frame">
+      <div class="today">
+        <svg class="art" viewBox="0 0 400 400" aria-hidden="true">
+          <circle cx="165" cy="165" r="135" fill="var(--bubble-in)"/>
+          <path d="M100 270 Q105 340 180 352 Q150 330 160 290Z" fill="var(--bubble-in)"/>
+          <circle cx="275" cy="275" r="90" fill="var(--accent)"/>
+          <g fill="#fff"><circle cx="127" cy="170" r="13"/><circle cx="165" cy="170" r="13"/><circle cx="203" cy="170" r="13"/>
+          <circle cx="245" cy="275" r="10"/><circle cx="275" cy="275" r="10"/><circle cx="305" cy="275" r="10"/></g>
+        </svg>
+        <div>
+          <h3>Want to work together?</h3>
+          <p>Reach out for a collaboration, share feedback, or just say hi!</p>
+          <div class="actions">
+            <a class="btn" href="#">Get in touch <svg aria-hidden="true"><use href="#i-in"/></svg></a>
+            <a class="link" href="#">Learn more about me <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="note">A light card with the chat-bubble illustration. It does the job, but at 220px the illustration is the first thing you see, the heading is the same size as the section titles above it, and on a phone it stacks into a long block.</p>
+  </section>
+
+  <section class="option" aria-labelledby="o1">
+    <div class="option-head"><h2 id="o1">A · Conversation</h2><span class="tag rec">Recommended</span></div>
+    <div class="frame">
+      <div class="convo">
+        <div>
+          <h3>Want to work together?</h3>
+          <p>Reach out for a collaboration, share feedback, or just say hi!</p>
+          <div class="actions">
+            <a class="btn" href="#">Get in touch <svg aria-hidden="true"><use href="#i-in"/></svg></a>
+            <a class="link" href="#">Learn more about me <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="chat" aria-hidden="true">
+          <div class="bubble them">Hi Mathieu! We’re growing our design system and could use a hand.</div>
+          <div class="bubble typing"><i></i><i></i><i></i></div>
+          <div class="bubble me">Sounds like my kind of puzzle. Tell me more?</div>
+        </div>
+      </div>
+    </div>
+    <p class="note"><b>The illustration comes to life.</b> The two chat bubbles from <code>contact.png</code> become a short exchange that plays once per 12s loop, the same rhythm as the covers. It follows the covers spec, sits still under reduced motion, and pauses off screen through <code>covers.js</code>. The bubbles are decorative and hidden from screen readers. The wording is a placeholder you’d write yourself, in English and French.</p>
+  </section>
+
+  <section class="option" aria-labelledby="o2">
+    <div class="option-head"><h2 id="o2">B · Sign-off</h2><span class="tag">Boldest</span></div>
+    <div class="frame">
+      <div class="signoff">
+        <h3>Want to work <em>together?</em></h3>
+        <div class="row">
+          <p>Reach out for a collaboration, share feedback, or just say hi!</p>
+          <div class="actions">
+            <a class="btn" href="#">Get in touch <svg aria-hidden="true"><use href="#i-in"/></svg></a>
+            <a class="link" href="#">Learn more about me <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="meta"><span><span class="live" aria-hidden="true"></span>Based in <b>Amsterdam</b></span><span>It’s <b id="ams-time">–</b> here</span></div>
+      </div>
+    </div>
+    <p class="note"><b>The page ends on a big statement.</b> A dark navy band with the question set very large, like the hero at the top of the page. The local Amsterdam time is a small, true detail that sets expectations for replies. It’s the most memorable of the three, but it’s heavy right before the footer, and it drops the illustration.</p>
+  </section>
+
+  <section class="option" aria-labelledby="o3">
+    <div class="option-head"><h2 id="o3">C · Ways in</h2><span class="tag">Quietest</span></div>
+    <div class="frame">
+      <div class="ways">
+        <div>
+          <h3>Want to work together?</h3>
+          <p>Reach out for a collaboration, share feedback, or just say hi!</p>
+        </div>
+        <ul>
+          <li><a href="#"><span class="what">Message me on LinkedIn</span><span class="why">Collaborations, roles and questions</span><span class="arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+          <li><a href="#"><span class="what">Browse my code on GitHub</span><span class="why">Side projects, and where feedback lands best</span><span class="arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+          <li><a href="#"><span class="what">Learn more about me</span><span class="why">Background, toolbox and what I’m working on</span><span class="arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="note"><b>No card, just clear choices.</b> Each way to reach you is a full-width row that slides on hover, matching the “collaboration / feedback / hi” in the copy. It’s the lightest and most accessible option, but it repeats links the footer already shows, and it has the least personality.</p>
+  </section>
+
+  <div class="verdict">
+    <h2>My pick: A, Conversation</h2>
+    <p>It keeps what’s already yours (the chat-bubble motif and the light card), adds the one piece of motion the home page is now known for, and gives the heading more weight than the section titles above it. B is the alternative if you want the page to end on a stronger statement.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var sheet = document.getElementById('sheet');
+  var desk = document.getElementById('w-desk'), phone = document.getElementById('w-phone');
+  function set(isPhone) {
+    sheet.classList.toggle('phone', isPhone);
+    desk.setAttribute('aria-pressed', String(!isPhone));
+    phone.setAttribute('aria-pressed', String(isPhone));
+  }
+  desk.addEventListener('click', function () { set(false); });
+  phone.addEventListener('click', function () { set(true); });
+
+  var out = document.getElementById('ams-time');
+  function tick() {
+    try {
+      out.textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Amsterdam', hour: '2-digit', minute: '2-digit' }).format(new Date());
+    } catch (e) { out.textContent = 'CET'; }
+  }
+  tick(); setInterval(tick, 30000);
+})();
+</script>
+</body>
+</html>
