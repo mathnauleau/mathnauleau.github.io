@@ -42,7 +42,7 @@ hr {
 }
 
 .header .logo {
-  padding: 16px 0;
+  padding: 8px 0;
 }
 
 .header .logo span {
@@ -61,8 +61,8 @@ hr {
 
 .hero {
   width: 100%;
-  height: 70vh;
-  margin-top: 56px;
+  height: 60vh;
+  margin-top: 0;
   background-size: cover;
   background-image: none;
   text-align: center;
@@ -88,7 +88,7 @@ hr {
 }
 
 .img-fluid {
-  border-radius: var(--border-radius-large);
+  border-radius: var(--border-radius-xlarge);
 }
 
 /*--------------------------------------------------------------
@@ -135,7 +135,11 @@ hr {
   transition: none;
 }
 
+/* The open mobile menu must sit above everything on the page. The header's own
+   z-index (997) has no effect because the header isn't positioned, so set it
+   here, above .back-to-top (900). */
 .overlay {
+  z-index: 999;
   background-color: #030404ed;
 }
 
@@ -148,7 +152,7 @@ hr {
 /* Header content styles */
 .header-content {
   background-color: var(--color-background);
-  padding: 8px 16px 8px 16px;
+  padding: 16px;
 }
 
 .header-scrolled .header-content {
@@ -329,9 +333,7 @@ hr {
   .portfolio-project-nav:hover,
   .btn-custom:hover i,
   .btn-custom2:hover i,
-  .btn-custom:hover,
   .project-nav .prev-next:hover,
-  .back-to-top:hover,
   .footer-social .social-links:hover {
     /* Reset hover effects on mobile */
     transform: none !important;
@@ -344,10 +346,6 @@ hr {
   .btn-custom,
   .btn-custom2 {
     min-height: 44px; /* iOS recommended touch target */
-  }
-
-  .collaboration img {
-    padding: 0 0 24px 0;
   }
 }
 
@@ -365,7 +363,7 @@ hr {
 # Layout
 --------------------------------------------------------------*/
 .header {
-  padding: 16px 16px 0px 16px;
+  padding: 0 16px;
   background: var(--color-background);
   border-bottom: none;
 }
@@ -377,9 +375,16 @@ hr {
 }
 
 .header.header-scrolled {
-  padding: 16px 12px 0px 12px;
+  padding: 0 12px;
   background: var(--color-background);
   box-shadow: none;
+}
+
+/* Header nav links: compact vertical padding. :not(.overlay) keeps the open
+   mobile menu's links at full size (they share the .navbar a rule). */
+.navbar:not(.overlay) a {
+  padding-top: 8px;
+  padding-bottom: 8px;
 }
 
 .section-header h2,
@@ -398,10 +403,37 @@ section {
 # Portfolio hero
 --------------------------------------------------------------*/
 .portfolio .portfolio-wrap {
-  border-radius: var(--border-radius-large);
+  border-radius: var(--border-radius-xlarge);
   position: relative;
   overflow: hidden;
   background: none;
+}
+
+/* Every cover lifts 8px with a soft shadow on hover (real pointer, wider screens).
+   The template hides overflow on every <section>; the two tile sections clip only
+   sideways, so a lifted tile and its shadow aren't cut at the section's top/bottom. */
+section.portfolio {
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.portfolio .portfolio-wrap {
+  transition:
+    transform 400ms cubic-bezier(0.2, 0.8, 0.3, 1),
+    box-shadow 400ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+@media (hover: hover) and (min-width: 769px) {
+  .portfolio .portfolio-wrap:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 4px 8px -3px rgba(12, 21, 39, 0.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio .portfolio-wrap {
+    transition: none;
+  }
 }
 
 .portfolio .portfolio-wrap::before {
@@ -425,62 +457,23 @@ section {
 # Background project covers 
 --------------------------------------------------------------*/
 
-#project1 {
-  background: linear-gradient(45deg, #ccdff6 0%, #6b98ff 100%);
-}
-
-#project1 img {
-  transition-duration: 500ms;
-  transform: translateY(0px);
-}
-
-#project1:hover img {
-  transform: translateY(20px);
-}
-
-#project2 {
-  background-image: url(assets/img/portfolio/portfolio-2.png);
-  background-size: cover;
-}
-
-#project2 img {
-  background-image: url(assets/img/portfolio/portfolio-2-dot.png);
-  background-size: cover;
-  transform: translateX(0px);
-  transition-duration: 500ms;
-}
-
-#project2:hover {
-  background-image: url(assets/img/portfolio/portfolio-2-end.png);
-  background-size: cover;
-}
-
-#project2:hover img {
-  background-size: cover;
-  transform: translateX(400px);
-}
-
 #project3 {
   background: linear-gradient(75deg, #ffc96f 0%, #f2a868 100%);
 }
 
-#project4 {
-  background-image: url(assets/img/portfolio/portfolio-4.png);
-  background-size: cover;
+.portfolio-item--tall #project9 .portfolio-title h4,
+.portfolio-item--tall .craft .portfolio-title h4 {
+  color: #fff;
 }
 
-#project5 {
-  background-image: url(assets/img/portfolio/portfolio-5.png);
-  background-size: cover;
+.portfolio-item--tall #project9 .portfolio-title p,
+.portfolio-item--tall .craft .portfolio-title p {
+  color: rgba(255, 255, 255, 0.82);
 }
 
-#project5 img {
-  transition-duration: 800ms;
-  position: relative;
-}
-
-#project5:hover img {
-  transform: translate(-107px, -58px);
+/* Digital Sketching: a dark wood tone under the photo */
+.portfolio-item--tall .craft {
+  background: #221d19;
 }
 
 #project6 {
@@ -489,22 +482,6 @@ section {
 
 #project7 {
   background: linear-gradient(45deg, #f367a9 0%, #7b91ff 100%);
-}
-
-#project10 {
-  background-image: url(assets/img/portfolio/ops-bottom.png);
-  background-size: cover;
-  /* background: linear-gradient(45deg, #F591AC 0%, #F86E66 100%); */
-}
-
-#project13 {
-  background-image: url(assets/img/portfolio/portfolio-13.png);
-  background-size: cover;
-}
-
-#project13:hover {
-  background-image: url(assets/img/portfolio/portfolio-13-end.png);
-  -moz-animation: infinite;
 }
 
 #project9 {
@@ -517,8 +494,32 @@ section {
   -moz-animation: infinite;
 }
 
-#project13:hover img {
-  transform: rotate(45deg);
+/* Tall tile: day photo pinned to the top, fading into the carpet tone below. The
+   night photo sits on ::after (same layout) and fades in over 600ms on hover, since a
+   background-image swap can't be transitioned. The title (z-index 3) stays on top. */
+.portfolio-item--tall #project9 {
+  background:
+    linear-gradient(to bottom, rgba(125, 115, 108, 0) 62%, #7d736c 83.3%),
+    url(assets/img/portfolio/portfolio-9-day.jpg) top / 100% auto no-repeat,
+    #7d736c;
+}
+
+.portfolio-item--tall #project9::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(to bottom, rgba(111, 93, 79, 0) 62%, #6f5d4f 83.3%),
+    url(assets/img/portfolio/portfolio-9-night.jpg) top / 100% auto no-repeat,
+    #6f5d4f;
+  opacity: 0;
+  transition: opacity 600ms ease;
+  pointer-events: none;
+}
+
+.portfolio-item--tall #project9:hover::after {
+  opacity: 1;
 }
 
 #project9:hover img {
@@ -527,26 +528,6 @@ section {
 
 .portfolio .portfolio-wrap:hover img {
   transform: translateY(20px);
-}
-
-#project4 img {
-  transition-duration: 400ms;
-  position: relative;
-  top: 30px;
-}
-
-#project4:hover img {
-  opacity: 1;
-  transform: translateY(-30px);
-}
-
-#project10 img {
-  transition-duration: 400ms;
-  transition-timing-function: ease-out;
-}
-
-#project10:hover img {
-  transform: translateX(38px);
 }
 
 .portfolio .craft:hover img {
@@ -591,6 +572,58 @@ section {
 
 .portfolio-title p {
   color: var(--color-text-secondary);
+}
+
+/* Tall tile (4:3): the cover keeps its own ratio at the top of the tile, and the
+   title is pinned to the bottom, inside the link, over the space left below the art.
+   The title is taller than that space, so the art's bottom edge fades out (a mask on
+   the SVG or <img>) into the tile's background, and the title always sits on calm
+   colour. A cover drawn as a CSS background image fades with a gradient layer instead
+   (see #project9). On phones the tile drops the ratio and the title
+   simply follows the art. The colour of the space and of the text comes from each
+   cover's stylesheet (assets/css/covers/) or the rules below. */
+.portfolio-item--tall .portfolio-wrap {
+  aspect-ratio: 4 / 3;
+}
+
+.portfolio-item--tall .portfolio-wrap > svg,
+.portfolio-item--tall .portfolio-wrap > img {
+  -webkit-mask-image: linear-gradient(to bottom, #000 74%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 74%, transparent 100%);
+}
+
+.portfolio-item--tall .portfolio-title h4 {
+  line-height: 1.25;
+  margin-bottom: 0.15em;
+}
+
+.portfolio-item--tall .portfolio-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0 var(--space-32) var(--space-24);
+}
+
+.portfolio-item--tall .portfolio-title p {
+  margin-bottom: 0;
+}
+
+@media (max-width: 576px) {
+  .portfolio-item--tall .portfolio-wrap {
+    aspect-ratio: auto;
+  }
+
+  .portfolio-item--tall .portfolio-wrap > svg,
+  .portfolio-item--tall .portfolio-wrap > img {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .portfolio-item--tall .portfolio-title {
+    position: static;
+    padding: var(--space-16) var(--space-24) var(--space-24);
+  }
 }
 
 /*--------------------------------------------------------------
@@ -687,7 +720,7 @@ section ul li {
 }
 
 .about .content {
-  border-radius: var(--border-radius-large);
+  border-radius: var(--border-radius-xlarge);
   background-color: transparent;
   padding: var(--space-small);
 }
@@ -702,7 +735,7 @@ section ul li {
 }
 
 .about {
-  margin-top: 100px;
+  margin-top: 35px;
 }
 
 .about h2 {
@@ -714,7 +747,12 @@ section ul li {
 .about p {
   font: var(--font-body-regular);
   color: var(--color-text-secondary);
-  margin: 0 0 var(--space-large) 0;
+  margin: 0 0 var(--space-small) 0;
+}
+
+/* Extra room between the last paragraph and the Get in touch button */
+.about .content p:last-of-type {
+  margin-bottom: var(--space-large);
 }
 
 .about img {
@@ -779,7 +817,7 @@ section ul li {
   overflow: hidden;
   padding: 28px;
   background-color: var(--color-background-secondary);
-  border-radius: var(--border-radius-large);
+  border-radius: var(--border-radius-xlarge);
 }
 
 .toolbox .info-box {
@@ -911,7 +949,7 @@ section ul li {
 .right {
   text-align: left;
   color: var(--color-brand-primary);
-  border-radius: var(--border-radius-large);
+  border-radius: var(--border-radius-xlarge);
 }
 
 /*--------------------------------------------------------------
@@ -1001,7 +1039,7 @@ section ul li {
 
 .portfolio-description img {
   width: 100%;
-  border-radius: var(--border-radius-large);
+  border-radius: var(--border-radius-xlarge);
 }
 
 .portfolio-description h1 {
@@ -1020,7 +1058,7 @@ section ul li {
   padding-top: var(--space-xxlarge);
   padding-bottom: var(--space-xxlarge);
   overflow: visible;
-  background-color: var(--color-background-secondary);
+  background-color: var(--color-accent-purple);
 }
 
 .portfolio-section-highlight h2 {
@@ -1053,20 +1091,121 @@ section ul li {
   margin-top: 0;
 }
 
-.collaboration .custom-footer {
-  padding: 30px;
-  background: linear-gradient(55deg, #f1f1f1 0%, #daecff 100%);
-  height: auto;
-  border-radius: var(--border-radius-large);
-}
-.collaboration h2 {
-  font: var(--font-heading-1);
-  text-align: left;
+/* Sign-off: dark navy band that closes the home page.
+   The band stays navy in both themes, so it uses fixed colours instead of the
+   theme tokens (which flip to white in .dark). */
+.signoff {
+  --signoff-bg: var(--color-brand-primary); /* #0c1527 */
+  --signoff-ink: #ffffff;
+  --signoff-ink-2: var(--color-neutral-300); /* #b0bbce */
+
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--space-48);
+  padding: var(--space-64);
+  border-radius: 32px; /* matches the band in the exploration; no 32px token */
+  background: var(--signoff-bg);
+  color: var(--signoff-ink);
 }
 
-.collaboration p {
-  font: var(--font-body-regular);
+.dark .signoff {
+  --signoff-bg: #0a1120; /* a step darker than the dark page (#141e2e) */
+  --signoff-ink-2: #8c9ab2;
+}
+
+.signoff__content {
+  display: grid;
+  gap: var(--space-24);
+  justify-items: start;
+}
+
+.signoff__title {
+  margin: 0;
+  font: var(--font-display-1); /* 56px, 44px on phones */
   text-align: left;
+  text-wrap: balance;
+  color: var(--signoff-ink);
+}
+
+.signoff__title em {
+  font-style: normal;
+  color: #799fff; /* accent-light, readable on navy in both themes */
+}
+
+.signoff__content p {
+  margin: 0;
+  max-width: 36ch;
+  font: 300 1.125rem/1.5 var(--font-family-body);
+  text-align: left;
+  color: var(--signoff-ink-2);
+}
+
+/* Inline links in the intro: underlined so they read as links on the navy band */
+.signoff__intro a {
+  color: var(--signoff-ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: rgba(255, 255, 255, 0.4);
+  transition: color var(--transition-normal), text-decoration-color var(--transition-normal);
+}
+
+.signoff__intro a:hover {
+  color: #799fff;
+  text-decoration-color: currentColor;
+}
+
+.signoff__intro a:focus-visible {
+  outline: 2px solid #799fff;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.signoff__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8) var(--space-16);
+  margin-top: var(--space-16);
+}
+
+/* The chat-bubble illustration from the old card; decorative, desktop only */
+.signoff__art {
+  width: 220px;
+  height: auto;
+}
+
+/* The band is navy in dark mode too, so keep the bright action blue
+   (the dark theme's --color-action-default would disappear here). */
+.signoff .btn-custom {
+  background: #3f75ff;
+}
+
+.signoff .btn-custom:hover {
+  background-color: #2753c1;
+}
+
+.signoff .btn-custom2,
+.signoff .btn-custom2:hover {
+  color: var(--signoff-ink);
+}
+
+@media (max-width: 768px) {
+  .signoff {
+    grid-template-columns: 1fr;
+    padding: var(--space-32);
+    border-radius: var(--border-radius-xlarge);
+  }
+
+  .signoff__art {
+    display: none;
+  }
+
+  .signoff__content p {
+    font-size: 1rem;
+  }
 }
 
 .footer {
@@ -1149,11 +1288,6 @@ section ul li {
     flex-shrink: 0;
   }
 } */
-
-.collaboration img {
-  width: 220px;
-  height: auto;
-}
 
 /*--------------------------------------------------------------
 # Philosophy Section
@@ -1308,7 +1442,7 @@ section ul li {
 .callout {
   padding: var(--space-medium);
   background-color: var(--color-nav-default);
-  border-radius: var(--border-radius-large);
+  border-radius: var(--border-radius-xlarge);
 }
 
 .callout p {
@@ -1388,7 +1522,7 @@ section ul li {
   position: absolute;
   top: 15%;
   left: 0;
-  border-radius: var(--border-radius-large);
+  border-radius: var(--border-radius-xlarge);
   overflow: hidden;
 }
 
@@ -1435,7 +1569,7 @@ section ul li {
 .before-after-wrapper {
   position: relative;
   aspect-ratio: 1.6;
-  border-radius: var(--border-radius-large);
+  border-radius: var(--border-radius-xlarge);
 }
 
 .before-after-wrapper::before {
@@ -1535,4 +1669,14 @@ section ul li {
   max-width: 48px;
   min-height: 48px;
   min-width: 48px;
+}
+
+/* Lock after a project title: the project page is password protected.
+   Takes the title's colour and size. */
+.portfolio-title .lock-icon {
+  display: inline-block;
+  width: 0.72em;
+  height: 0.72em;
+  margin-left: 0.3em;
+  vertical-align: -0.02em;
 }
