@@ -649,7 +649,7 @@ section.portfolio {
   color: var(--color-brand-primary);
   text-transform: none;
   text-align: center;
-  margin: calc(100px + var(--space-xlarge) + var(--space-40) + 20px) 0
+  margin: calc(100px + var(--space-xlarge) + var(--space-40)) 0
     var(--space-small);
 }
 
@@ -658,7 +658,18 @@ section.portfolio {
   font: var(--font-body-regular-large);
   color: var(--color-text-secondary);
   text-align: center;
-  margin: 0 0 calc(var(--space-section) + var(--space-40) + 20px);
+  margin: 0 0 calc(var(--space-section) + var(--space-40));
+}
+
+/* Phones: half the desktop margins */
+@media (max-width: 768px) {
+  .portfolio-header--title-first h1 {
+    margin: 50px 0 var(--space-8);
+  }
+
+  .portfolio-header--title-first h3 {
+    margin-bottom: 60px;
+  }
 }
 
 .portfolio-header--title-first img {
@@ -1149,7 +1160,9 @@ section ul li {
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
   text-decoration-color: rgba(255, 255, 255, 0.4);
-  transition: color var(--transition-normal), text-decoration-color var(--transition-normal);
+  transition:
+    color var(--transition-normal),
+    text-decoration-color var(--transition-normal);
 }
 
 .signoff__intro a:hover {
