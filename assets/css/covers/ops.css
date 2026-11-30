@@ -25,6 +25,16 @@
   color: #fff;
 }
 
+/* Phones: the shared tall-tile rule drops the fade so the title follows the art,
+   but this drawing's light bottom edge then meets the darker tile in a hard line.
+   Keep a short fade so it blends into the tile, as on desktop. */
+@media (max-width: 576px) {
+  .portfolio-item--tall #project10 > svg {
+    -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+  }
+}
+
 @scope (.ops) {
   :scope {
     display: block;
