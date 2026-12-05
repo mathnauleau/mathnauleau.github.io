@@ -1308,11 +1308,6 @@ section ul li {
 --------------------------------------------------------------*/
 .philosophy {
   /* --- local, non-tokenized exceptions (no matching token exists) --- */
-  --phi-title-size: clamp(
-    3.25rem,
-    6vw,
-    5.5rem
-  ); /* hero title exceeds --font-size-64 scale ceiling */
   --phi-numeral-size: 13.75rem; /* 220px ghost numeral, well beyond scale */
 
   color: var(--color-text-primary);
@@ -1362,7 +1357,7 @@ section ul li {
 .philosophy__phrase {
   font-family: var(--font-family-display);
   font-weight: 700;
-  font-size: calc(var(--unit-core-base) * 12);
+  font-size: var(--font-size-display);
   line-height: 1.04;
   letter-spacing: -0.025em;
   max-width: 12ch;
@@ -1413,10 +1408,6 @@ section ul li {
 
   .philosophy__block:last-child {
     border-bottom: none;
-  }
-
-  .philosophy__phrase {
-    font-size: var(--font-size-display);
   }
 }
 
