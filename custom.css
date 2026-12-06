@@ -69,7 +69,7 @@ hr {
 }
 
 .hero h1 {
-  font: var(--text-display-lg);
+  font: var(--text-hero);
   color: var(--color-brand-primary-light);
   background: -webkit-linear-gradient(
     290deg,
@@ -389,7 +389,7 @@ hr {
 
 .section-header h2,
 .portfolio-description h1 {
-  font: var(--text-display-lg);
+  font: var(--text-hero);
   color: var(--color-brand-primary);
   text-transform: none;
 }
@@ -645,7 +645,7 @@ section.portfolio {
    gap the title used to provide. The title + tagline block gets an extra 60px
    of breathing room above and below. */
 .portfolio-header--title-first h1 {
-  font: var(--text-display-lg);
+  font: var(--text-hero);
   color: var(--color-brand-primary);
   text-transform: none;
   text-align: center;
@@ -1134,7 +1134,7 @@ section ul li {
 
 .signoff__title {
   margin: 0;
-  font: var(--text-display-lg); /* 56px, 44px on phones */
+  font: var(--text-hero); /* 56px, 44px on phones */
   text-align: left;
   text-wrap: balance;
   color: var(--signoff-ink);
