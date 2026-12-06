@@ -2,6 +2,22 @@
 
 A list of all major changes. To update for each release.
 
+## 06.12.2026 - Version 2.8.0
+
+### Changed
+
+- Design tokens now come from the `@mathieu.nauleau/tokens` package (0.2.2, from jsDelivr) instead of a local `tokens.css`, so the portfolio and the CV share one design system
+- `custom.css` and the style guide use the package's names: `--spacing-core-*`, `--border-radius-core-*`, `--transition-duration-*`, and text styles as `font: var(--text-*)` (hero, headings, lead-regular, body-regular, body-bold, label, overline, caption)
+- Philosophy phrases use the display text style
+
+### Fixed
+
+- Arrow icons in the previous/next links keep their 24px line height
+
+### Removed
+
+- Local `tokens.css`
+
 ## 29.11.2026 - Version 2.7.0
 
 ### Added
