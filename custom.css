@@ -31,8 +31,8 @@ h3 {
 /* Section heading-5 'CRAFT' */
 h5 {
   font: var(--text-overline);
-  text-transform: uppercase;
-  letter-spacing: 2px;
+  text-transform: var(--text-overline-text-transform);
+  letter-spacing: var(--text-overline-letter-spacing);
   color: var(--color-brand-accent);
 }
 
@@ -42,7 +42,7 @@ hr {
 }
 
 .header .logo {
-  padding: 8px 0;
+  padding: var(--spacing-core-2) 0;
 }
 
 .header .logo span {
@@ -52,7 +52,7 @@ hr {
 }
 
 .logo img {
-  height: 20px;
+  height: var(--spacing-core-5);
 }
 
 /*--------------------------------------------------------------
@@ -74,15 +74,15 @@ hr {
   background: -webkit-linear-gradient(
     290deg,
     var(--color-brand-accent) 0%,
-    #11181c 50%,
-    #11181c 100%
+    var(--color-brand-primary) 50%,
+    var(--color-brand-primary) 100%
   );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .hero h2 {
-  font: var(--text-body-lg);
+  font: var(--text-lead-regular);
   color: var(--color-text-secondary);
   margin-block-start: var(--spacing-core-4);
 }
@@ -96,14 +96,14 @@ hr {
 --------------------------------------------------------------*/
 
 .navbar a {
-  padding: 16px;
-  font: var(--text-body);
+  padding: var(--spacing-core-4);
+  font: var(--text-body-regular);
   color: var(--color-brand-primary);
 }
 
 .navbar a:focus {
-  padding: 16px;
-  font: var(--text-body);
+  padding: var(--spacing-core-4);
+  font: var(--text-body-regular);
   color: var(--color-brand-accent);
 }
 
@@ -119,19 +119,19 @@ hr {
   right: var(--spacing-core-6);
   bottom: var(--spacing-core-6);
   left: var(--spacing-core-6);
-  padding: 16px;
-  border-radius: 24px;
+  padding: var(--spacing-core-4);
+  border-radius: var(--border-radius-core-l);
   background-color: var(--color-background);
   overflow-y: auto;
-  transition: 0.3s;
+  transition: var(--transition-duration-normal);
 }
 
 .overlay .mobile-nav-toggle {
   position: absolute;
-  top: 48px;
-  right: 48px;
+  top: var(--spacing-core-12);
+  right: var(--spacing-core-12);
   color: var(--color-text-secondary);
-  font-size: 2.5em;
+  font-size: var(--font-size-display);
   transition: none;
 }
 
@@ -140,7 +140,11 @@ hr {
    here, above .back-to-top (900). */
 .overlay {
   z-index: 999;
-  background-color: #030404ed;
+  background-color: color-mix(
+    in srgb,
+    var(--color-core-navy-950) 93%,
+    transparent
+  );
 }
 
 .overlay a:hover,
@@ -152,19 +156,12 @@ hr {
 /* Header content styles */
 .header-content {
   background-color: var(--color-background);
-  padding: 16px;
+  padding: var(--spacing-core-4);
 }
 
 .header-scrolled .header-content {
   background-color: var(--color-background);
-  border-bottom: 1px var(--color-neutral-200) solid;
-}
-
-.badge {
-  position: absolute;
-  top: 0;
-  left: 30px;
-  font-size: 10px;
+  border-bottom: var(--border-width-core-thin) var(--color-neutral-200) solid;
 }
 
 /*--------------------------------------------------------------
@@ -176,10 +173,10 @@ hr {
   background-color: transparent;
   color: var(--color-text-primary);
   justify-content: center;
-  font-size: 16px;
+  font-size: var(--font-size-body);
   border: none;
-  width: 48px;
-  height: 48px;
+  width: var(--spacing-core-12);
+  height: var(--spacing-core-12);
   border-radius: var(--border-radius-core-full);
   display: flex;
   align-items: center;
@@ -187,8 +184,8 @@ hr {
 }
 
 .dropbtn img {
-  width: 24px;
-  height: 24px;
+  width: var(--spacing-core-6);
+  height: var(--spacing-core-6);
   object-fit: contain;
 }
 
@@ -211,29 +208,29 @@ hr {
 
 /* Links inside the dropdown */
 .dropdown-content button {
-  color: black;
+  color: var(--color-text-primary);
   background-color: var(--color-background-secondary);
   border-radius: var(--border-radius-core-full);
-  padding: 12px;
+  padding: var(--spacing-core-3);
   text-align: center;
-  font: var(--text-body);
+  font: var(--text-body-regular);
   display: block;
-  margin-top: 4px;
-  width: 48px;
-  height: 48px;
+  margin-top: var(--spacing-core-1);
+  width: var(--spacing-core-12);
+  height: var(--spacing-core-12);
   border: none;
 }
 
 .dropdown-content button img {
-  margin-bottom: 4px;
+  margin-bottom: var(--spacing-core-1);
 }
 
 /* Change color of dropdown links on hover */
 .dropdown-content button:hover {
-  padding: 12px;
+  padding: var(--spacing-core-3);
   background-color: var(--color-nav-hover);
-  font: var(--text-body);
-  color: white;
+  font: var(--text-body-regular);
+  color: var(--color-core-white);
   text-align: justify;
   border-radius: var(--border-radius-core-full);
 }
@@ -268,15 +265,15 @@ hr {
 @media (max-width: 768px) {
   .hero {
     text-align: center;
-    padding-top: 30px;
+    padding-top: var(--spacing-core-8);
   }
 
   .hero h1 {
-    font-size: 44px;
+    font-size: var(--font-size-hero-compact);
   }
 
   .hero h2 {
-    font-size: 20px;
+    font-size: var(--font-size-subtitle);
   }
 
   .hero .hero-img img {
@@ -291,9 +288,9 @@ hr {
 
   .lang-mobile {
     display: block;
-    font-size: 24px;
-    font-weight: 300;
-    padding: 16px;
+    font-size: var(--font-size-lead);
+    font-weight: var(--font-weight-light);
+    padding: var(--spacing-core-4);
     color: var(--color-brand-primary);
   }
 
@@ -306,7 +303,8 @@ hr {
   }
 
   .portfolio-info {
-    padding: 12px 12px 8px 12px;
+    padding: var(--spacing-core-3) var(--spacing-core-3) var(--spacing-core-2)
+      var(--spacing-core-3);
   }
 
   .prototype {
@@ -316,7 +314,7 @@ hr {
   .navbar a,
   .navbar a i,
   .navbar a:focus i {
-    font-size: 24px;
+    font-size: var(--font-size-heading-2);
   }
 
   .dropdown {
@@ -363,19 +361,19 @@ hr {
 # Layout
 --------------------------------------------------------------*/
 .header {
-  padding: 0 16px;
+  padding: 0 var(--spacing-core-4);
   background: var(--color-background);
   border-bottom: none;
 }
 
 .section-header {
   padding-bottom: var(--spacing-core-20);
-  padding-left: 24px;
-  padding-right: 24px;
+  padding-left: var(--spacing-core-6);
+  padding-right: var(--spacing-core-6);
 }
 
 .header.header-scrolled {
-  padding: 0 12px;
+  padding: 0 var(--spacing-core-3);
   background: var(--color-background);
   box-shadow: none;
 }
@@ -383,8 +381,8 @@ hr {
 /* Header nav links: compact vertical padding. :not(.overlay) keeps the open
    mobile menu's links at full size (they share the .navbar a rule). */
 .navbar:not(.overlay) a {
-  padding-top: 8px;
-  padding-bottom: 8px;
+  padding-top: var(--spacing-core-2);
+  padding-bottom: var(--spacing-core-2);
 }
 
 .section-header h2,
@@ -463,7 +461,7 @@ section.portfolio {
 
 .portfolio-item--tall #project9 .portfolio-title h4,
 .portfolio-item--tall .craft .portfolio-title h4 {
-  color: #fff;
+  color: var(--color-core-white);
 }
 
 .portfolio-item--tall #project9 .portfolio-title p,
@@ -560,7 +558,7 @@ section.portfolio {
 }
 
 .portfolio .portfolio-wrap:focus {
-  border-radius: 1000px;
+  border-radius: var(--border-radius-core-full);
 }
 
 .portfolio-title h4 {
@@ -593,7 +591,7 @@ section.portfolio {
 }
 
 .portfolio-item--tall .portfolio-title h4 {
-  line-height: 1.25;
+  line-height: var(--font-line-height-tight);
   margin-bottom: 0.15em;
 }
 
@@ -637,7 +635,7 @@ section.portfolio {
   width: 100%;
   height: auto;
   border-radius: var(--border-radius-core-l);
-  margin: 100px 0 0 0;
+  margin: var(--spacing-core-24) 0 0 0;
 }
 
 /* Title above the hero image (all project pages). The title takes over the
@@ -649,13 +647,15 @@ section.portfolio {
   color: var(--color-brand-primary);
   text-transform: none;
   text-align: center;
-  margin: calc(100px + var(--spacing-core-10) + var(--spacing-core-10)) 0
-    var(--spacing-core-4);
+  margin: calc(
+      var(--spacing-core-24) + var(--spacing-core-10) + var(--spacing-core-10)
+    )
+    0 var(--spacing-core-4);
 }
 
 /* Tagline under the title; it now carries the gap down to the image */
 .portfolio-header--title-first h3 {
-  font: var(--text-body-lg);
+  font: var(--text-lead-regular);
   color: var(--color-text-secondary);
   text-align: center;
   margin: 0 0 calc(var(--spacing-core-20) + var(--spacing-core-10));
@@ -664,11 +664,11 @@ section.portfolio {
 /* Phones: half the desktop margins */
 @media (max-width: 768px) {
   .portfolio-header--title-first h1 {
-    margin: 50px 0 var(--spacing-core-2);
+    margin: var(--spacing-core-12) 0 var(--spacing-core-2);
   }
 
   .portfolio-header--title-first h3 {
-    margin-bottom: 60px;
+    margin-bottom: var(--spacing-core-16);
   }
 }
 
@@ -686,8 +686,8 @@ section.portfolio {
 --------------------------------------------------------------*/
 
 .portfolio-hero {
-  margin-bottom: 90px;
-  padding-bottom: 40px;
+  margin-bottom: var(--spacing-core-24);
+  padding-bottom: var(--spacing-core-10);
 }
 
 .portfolio-hero h2,
@@ -698,14 +698,14 @@ section.portfolio {
 
 .portfolio-hero p,
 .portfolio-description p {
-  font: var(--text-body);
+  font: var(--text-body-regular);
   margin-bottom: var(--spacing-core-8);
 }
 
 .portfolio-hero img {
   width: 100%;
   border-radius: var(--border-radius-core-s);
-  margin: 8px 0 8px 0;
+  margin: var(--spacing-core-2) 0 var(--spacing-core-2) 0;
 }
 
 .portfolio-hero .row {
@@ -725,9 +725,9 @@ section ul {
 
 .sub-section ul li,
 section ul li {
-  margin-bottom: 12px;
-  padding-left: 8px;
-  font: var(--text-body);
+  margin-bottom: var(--spacing-core-3);
+  padding-left: var(--spacing-core-2);
+  font: var(--text-body-regular);
 }
 
 .about .content {
@@ -737,8 +737,8 @@ section ul li {
 }
 
 .portfolio-project-nav {
-  border-radius: 16px;
-  background-color: #f8fafd;
+  border-radius: var(--border-radius-core-m);
+  background-color: var(--color-core-slate-50);
 }
 
 .portfolio-project-nav:hover {
@@ -746,7 +746,7 @@ section ul li {
 }
 
 .about {
-  margin-top: 35px;
+  margin-top: var(--spacing-core-8);
 }
 
 .about h2 {
@@ -756,7 +756,7 @@ section ul li {
 }
 
 .about p {
-  font: var(--text-body);
+  font: var(--text-body-regular);
   color: var(--color-text-secondary);
   margin: 0 0 var(--spacing-core-4) 0;
 }
@@ -776,10 +776,10 @@ section ul li {
 
 .btn-custom {
   line-height: 0;
-  padding: 16px 24px;
+  padding: var(--spacing-core-4) var(--spacing-core-6);
   border-radius: var(--border-radius-core-s);
-  transition: 0.5s;
-  color: white;
+  transition: var(--transition-duration-slower);
+  color: var(--color-core-white);
   background: var(--color-action-default);
   box-shadow: 0 5px 25px rgba(65, 84, 241, 0.3);
 }
@@ -790,9 +790,9 @@ section ul li {
 
 .btn-custom i,
 .btn-custom2 i {
-  margin-left: 5px;
+  margin-left: var(--spacing-core-1);
   font-size: 18px;
-  transition: 0.3s;
+  transition: var(--transition-duration-normal);
 }
 
 .btn-custom:hover i,
@@ -801,14 +801,14 @@ section ul li {
 }
 
 .btn-custom:hover {
-  color: white;
+  color: var(--color-core-white);
   background-color: var(--color-action-active);
 }
 
 .btn-custom2 {
   font: var(--text-label);
-  padding: 16px 24px;
-  transition: 0.5s;
+  padding: var(--spacing-core-4) var(--spacing-core-6);
+  transition: var(--transition-duration-slower);
   color: var(--color-brand-accent);
   background-color: transparent;
 }
@@ -838,11 +838,11 @@ section ul li {
 .toolbox .info-box h3 {
   color: var(--color-brand-primary);
   font: var(--text-heading-2);
-  margin: 0 0 8px 0;
+  margin: 0 0 var(--spacing-core-2) 0;
 }
 
 .toolbox .info-box p {
-  font: var(--text-body);
+  font: var(--text-body-regular);
   color: var(--color-text-secondary);
 }
 
@@ -862,17 +862,19 @@ section ul li {
 .info-box h3,
 .info-box p {
   text-align: left;
-  margin-bottom: 8px;
+  margin-bottom: var(--spacing-core-2);
 }
 
 .info-box img {
   height: 90px;
-  margin: 0 0 16px 0;
+  margin: 0 0 var(--spacing-core-4) 0;
 }
 
 .info-box strong {
-  font-size: 54px; /* Custom - Numbers look strange with Raleway */
-  font-weight: 800;
+  font-size: var(
+    --font-size-hero
+  ); /* Custom - Numbers look strange with Raleway */
+  font-weight: var(--font-weight-extrabold);
 }
 
 .img-box {
@@ -920,7 +922,7 @@ section ul li {
 .project-nav .prev-next {
   padding: var(--spacing-core-6);
   background-color: var(--color-nav-default);
-  transition: all 0.4s;
+  transition: all var(--transition-duration-slow);
 }
 
 .project-nav .prev-next:hover {
@@ -938,8 +940,8 @@ section ul li {
 
 .direction {
   display: inline-flex;
-  font: var(--text-body);
-  gap: 8px;
+  font: var(--text-body-regular);
+  gap: var(--spacing-core-2);
 }
 
 .prev-next {
@@ -949,8 +951,10 @@ section ul li {
 }
 
 .prev-next i {
-  font-size: 24px;
-  line-height: 1; /* the text style's line height is now a ratio, which would make the icon line 36px */
+  font-size: var(--font-size-heading-2);
+  line-height: var(
+    --font-line-height-none
+  ); /* the text style's line height is now a ratio, which would make the icon line 36px */
 }
 
 .title {
@@ -969,22 +973,22 @@ section ul li {
 --------------------------------------------------------------*/
 
 .portfolio-info {
-  margin-bottom: 30px;
+  margin-bottom: var(--spacing-core-8);
 }
 
 .portfolio-info strong {
-  font: var(--text-body-strong);
+  font: var(--text-body-bold);
   color: var(--color-brand-primary);
 }
 
 .portfolio-info p {
-  font: var(--text-body);
+  font: var(--text-body-regular);
   margin: 0;
   color: var(--color-brand-primary);
 }
 
 .portfolio-info .row {
-  margin: 8px 0;
+  margin: var(--spacing-core-2) 0;
 }
 
 /*--------------------------------------------------------------
@@ -1016,7 +1020,7 @@ section ul li {
 }
 
 .portfolio-fact dd {
-  font: var(--text-body);
+  font: var(--text-body-regular);
   margin: 0;
   color: var(--color-brand-primary);
 }
@@ -1027,14 +1031,14 @@ section ul li {
 }
 
 .portfolio-description .portfolio-intro h3 {
-  font: 300 1.75em/1.45em var(--font-family-body); /* 28px */
+  font: var(--text-lead-regular);
   color: var(--color-text-primary);
   margin: 0;
 }
 
 @media (max-width: 768px) {
   .portfolio-description .portfolio-intro h3 {
-    font: var(--text-body-lg);
+    font: var(--text-lead-regular);
   }
 }
 
@@ -1060,7 +1064,7 @@ section ul li {
 }
 
 .portfolio-description h3 {
-  font: var(--text-body-lg);
+  font: var(--text-lead-regular);
   color: var(--color-text-secondary);
 }
 
@@ -1079,7 +1083,7 @@ section ul li {
 }
 
 .portfolio-section-highlight p {
-  font: var(--text-body);
+  font: var(--text-body-regular);
 }
 
 /*--------------------------------------------------------------
@@ -1087,11 +1091,11 @@ section ul li {
 --------------------------------------------------------------*/
 
 .back-to-top {
-  border-radius: 100px;
-  right: 20px;
-  bottom: 20px;
-  width: 48px;
-  height: 48px;
+  border-radius: var(--border-radius-core-full);
+  right: var(--spacing-core-5);
+  bottom: var(--spacing-core-5);
+  width: var(--spacing-core-12);
+  height: var(--spacing-core-12);
   background-color: var(--color-brand-primary);
 }
 
@@ -1116,7 +1120,7 @@ section ul li {
   align-items: center;
   gap: var(--spacing-core-12);
   padding: var(--spacing-core-16);
-  border-radius: 32px; /* matches the band in the exploration; no 32px token */
+  border-radius: var(--border-radius-core-xl);
   background: var(--signoff-bg);
   color: var(--signoff-ink);
 }
@@ -1142,13 +1146,16 @@ section ul li {
 
 .signoff__title em {
   font-style: normal;
-  color: #799fff; /* accent-light, readable on navy in both themes */
+  color: var(
+    --color-core-blue-300
+  ); /* accent-light, readable on navy in both themes */
 }
 
 .signoff__content p {
   margin: 0;
   max-width: 36ch;
-  font: 300 1.125rem/1.5 var(--font-family-body);
+  font: var(--font-weight-light) 1.125rem / var(--font-line-height-relaxed)
+    var(--font-family-body);
   text-align: left;
   color: var(--signoff-ink-2);
 }
@@ -1156,9 +1163,9 @@ section ul li {
 /* Inline links in the intro: underlined so they read as links on the navy band */
 .signoff__intro a {
   color: var(--signoff-ink);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   text-decoration: underline;
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: var(--border-width-core-thin);
   text-underline-offset: 0.2em;
   text-decoration-color: rgba(255, 255, 255, 0.4);
   transition:
@@ -1167,14 +1174,14 @@ section ul li {
 }
 
 .signoff__intro a:hover {
-  color: #799fff;
+  color: var(--color-core-blue-300);
   text-decoration-color: currentColor;
 }
 
 .signoff__intro a:focus-visible {
-  outline: 2px solid #799fff;
+  outline: var(--border-width-core-thick) solid var(--color-core-blue-300);
   outline-offset: 2px;
-  border-radius: 2px;
+  border-radius: var(--border-radius-core-xs);
 }
 
 .signoff__actions {
@@ -1194,11 +1201,11 @@ section ul li {
 /* The band is navy in dark mode too, so keep the bright action blue
    (the dark theme's --color-action-default would disappear here). */
 .signoff .btn-custom {
-  background: #3f75ff;
+  background: var(--color-brand-accent);
 }
 
 .signoff .btn-custom:hover {
-  background-color: #2753c1;
+  background-color: var(--color-core-blue-700);
 }
 
 .signoff .btn-custom2,
@@ -1218,7 +1225,7 @@ section ul li {
   }
 
   .signoff__content p {
-    font-size: 1rem;
+    font-size: var(--font-size-body);
   }
 }
 
@@ -1239,7 +1246,7 @@ section ul li {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 40px 0 40px 0;
+  padding: var(--spacing-core-10) 0 var(--spacing-core-10) 0;
   min-height: 60px;
 }
 
@@ -1250,7 +1257,7 @@ section ul li {
 
 /* Footer Social Navigation */
 .footer-social {
-  margin-top: 16px;
+  margin-top: var(--spacing-core-4);
 }
 
 .footer-social ul {
@@ -1271,13 +1278,14 @@ section ul li {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: var(--spacing-core-12);
+  height: var(--spacing-core-12);
   border-radius: 50%;
   background-color: var(--color-background-secondary);
   color: var(--color-brand-primary);
   text-decoration: none;
-  transition: all 0.3s ease;
+  transition: all var(--transition-duration-normal)
+    var(--transition-easing-ease);
 }
 
 .footer-social .social-links:hover {
@@ -1286,7 +1294,7 @@ section ul li {
 }
 
 .footer-social .social-links i {
-  font-size: 24px;
+  font-size: var(--font-size-heading-2);
 }
 
 /* Safari-specific fixes 
@@ -1325,7 +1333,7 @@ section ul li {
   overflow: hidden;
   padding: var(--spacing-core-12);
   border-bottom: 1.5px solid var(--color-border);
-  transition: var(--transition-duration-normal) ease;
+  transition: var(--transition-duration-normal) var(--transition-easing-ease);
 }
 
 .philosophy__block:nth-child(odd) {
@@ -1341,9 +1349,9 @@ section ul li {
   top: -0.25em;
   right: -0.04em;
   font-family: var(--font-family-display);
-  font-weight: 800;
+  font-weight: var(--font-weight-extrabold);
   font-size: var(--phi-numeral-size);
-  line-height: 1;
+  line-height: var(--font-line-height-none);
   letter-spacing: -0.05em;
   color: var(--color-text-primary);
   opacity: 0.05;
@@ -1356,20 +1364,20 @@ section ul li {
 
 .philosophy__phrase {
   font-family: var(--font-family-display);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   font-size: var(--font-size-display);
-  line-height: 1.04;
-  letter-spacing: -0.025em;
+  line-height: var(--font-line-height-none);
   max-width: 12ch;
   text-wrap: balance;
   color: var(--color-text-primary);
   margin: 0 0 var(--spacing-core-6);
-  transition: color var(--transition-duration-fast) ease;
+  transition: color var(--transition-duration-fast)
+    var(--transition-easing-ease);
 }
 
 .philosophy__body {
   font-family: var(--font-family-body);
-  font-weight: 300;
+  font-weight: var(--font-weight-light);
   font-size: var(--font-size-heading-3);
   line-height: var(--font-line-height-relaxed);
   color: var(--color-text-primary);
@@ -1381,7 +1389,7 @@ section ul li {
 
 .philosophy__body strong {
   color: var(--color-text-primary);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1413,24 +1421,24 @@ section ul li {
 
 .protected-img {
   width: 100px;
-  margin-bottom: 16px;
+  margin-bottom: var(--spacing-core-4);
 }
 
 #password {
-  margin-top: 12px;
-  margin-bottom: 12px;
+  margin-top: var(--spacing-core-3);
+  margin-bottom: var(--spacing-core-3);
   appearance: none;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--border-radius-core-s);
   box-shadow: rgba(6, 6, 23, 0.045) 10px 10px 30px 0;
   box-sizing: border-box;
   font-size: 18px;
   letter-spacing: 4px;
   line-height: 40px;
-  padding: 2px 4px;
+  padding: var(--unit-core-half) var(--spacing-core-1);
   text-align: left;
   text-indent: 10px;
-  transition: 0.2s linear;
+  transition: var(--transition-duration-fast) var(--transition-easing-linear);
   -webkit-font-smoothing: antialiased;
   width: 400px;
 }
@@ -1451,7 +1459,7 @@ section ul li {
 }
 
 .callout p {
-  margin: 16px 0 16px 0;
+  margin: var(--spacing-core-4) 0 var(--spacing-core-4) 0;
 }
 
 .callout strong {
@@ -1463,7 +1471,7 @@ section ul li {
 --------------------------------------------------------------*/
 
 .floating-image2 {
-  margin-top: 30px;
+  margin-top: var(--spacing-core-8);
   height: 100%;
   position: relative;
   display: flex;
@@ -1533,8 +1541,8 @@ section ul li {
 
 .background-hero-title {
   font-family: var(--font-family-body);
-  font-size: 60px; /* Custom */
-  font-weight: 800;
+  font-size: var(--font-size-hero); /* Custom */
+  font-weight: var(--font-weight-extrabold);
   color: #6ab7e43e;
   position: relative;
   top: 18px;
@@ -1579,7 +1587,7 @@ section ul li {
 
 .before-after-wrapper::before {
   background-color: hsla(172, 61%, 82%, 75%);
-  border-radius: 40px;
+  border-radius: var(--border-radius-core-full);
   top: 10px;
   color: var(--color-action-default);
   content: "before";
@@ -1587,7 +1595,8 @@ section ul li {
   opacity: 0;
   padding: 5px 10px;
   position: absolute;
-  transition: opacity 200ms ease-in-out;
+  transition: opacity var(--transition-duration-fast)
+    var(--transition-easing-ease-in-out);
   z-index: 15;
 }
 
@@ -1597,14 +1606,15 @@ section ul li {
 
 .before-after-wrapper::after {
   background-color: hsla(172, 61%, 82%, 75%);
-  border-radius: 40px;
+  border-radius: var(--border-radius-core-full);
   top: 10px;
   color: var(--color-action-default);
   opacity: 0;
   padding: 5px 10px;
   position: absolute;
   right: 10px;
-  transition: opacity 200ms ease-in-out;
+  transition: opacity var(--transition-duration-fast)
+    var(--transition-easing-ease-in-out);
   z-index: 15;
   content: "after";
 }
@@ -1636,8 +1646,8 @@ section ul li {
 
 .handle {
   align-items: center;
-  background: white;
-  color: white;
+  background: var(--color-core-white);
+  color: var(--color-core-white);
   bottom: 0;
   cursor: col-resize;
   display: flex;
@@ -1645,7 +1655,7 @@ section ul li {
   left: 50%;
   position: absolute;
   top: 0;
-  width: 4px;
+  width: var(--border-width-core-heavy);
   z-index: 20;
 }
 
@@ -1662,18 +1672,18 @@ section ul li {
   background-position: center;
   background-repeat: no-repeat;
   border-radius: 50%;
-  border: 4px solid white;
+  border: var(--border-width-core-heavy) solid var(--color-core-white);
 
   color: var(--color-action-default);
   content: "";
   display: flex;
-  font-size: 16px;
+  font-size: var(--font-size-body);
   font-weight: bold;
   justify-content: center;
-  max-height: 48px;
-  max-width: 48px;
-  min-height: 48px;
-  min-width: 48px;
+  max-height: var(--spacing-core-12);
+  max-width: var(--spacing-core-12);
+  min-height: var(--spacing-core-12);
+  min-width: var(--spacing-core-12);
 }
 
 /* Lock after a project title: the project page is password protected.
