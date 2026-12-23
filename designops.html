@@ -2,18 +2,6 @@
 <html lang="en">
 
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2XH0GY2B5X"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag("js", new Date());
-
-    gtag("config", "G-2XH0GY2B5X");
-  </script>
-
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <meta name="description" content="UX Portfolio project">
@@ -39,22 +27,21 @@
     rel="stylesheet">
 
   <!-- Vendor CSS Files -->
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
 
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.min.css" rel="stylesheet" integrity="sha384-vBnv27bYSGJRQPyi/b5+ZvSHCIfEOf/uBVxgFtuoVFUemjwF5hGt/AeK+XXJFVyA" crossorigin="anonymous">
 
   <!-- Template Main CSS Files -->
   <link href="assets/css/style.css" rel="stylesheet">
   <link href="custom.css" rel="stylesheet">
-  <link href="tokens.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/@mathieu.nauleau/tokens@0.2.3/tokens.css" rel="stylesheet">
+  <!-- Umami Analytics -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="683250ab-189b-4836-bc4f-a21abbd3c978"></script>
 </head>
 
 <body>
   <!-- ======= Header ======= -->
-  <header id="header" class="header fixed-top">
+  <header id="header" class="header">
     <div class="container-xxl d-flex justify-content-between header-content">
       <a href="index.html" class="logo d-flex align-items-center">
         <!-- <img src="assets/img/logo.png" alt="logo"> -->
@@ -96,11 +83,16 @@
 
   <main>
     <!-- ======= START Portfolio Header ======= -->
-    <section class="portfolio-header">
+    <section class="portfolio-header portfolio-header--title-first">
       <div class="container-fluid container-xl d-flex align-items-center">
         <div class="col-12">
+          <h1 data-i18n="designops.title_hero">Fixing design in squads</h1>
+          <h3 data-i18n="designops.tagline">Shaping design culture and rebuilding trust in a design system through
+            DesignOps.
+          </h3>
           <picture>
-            <source media="(min-width: 768px)" srcset="assets/img/portfolio/designops/hero-designops.png" width="1920" height="500">
+            <source media="(min-width: 768px)" srcset="assets/img/portfolio/designops/hero-designops.png" width="1920"
+              height="800">
             <img src="assets/img/portfolio/designops/project-hero-mobile.png" width="800" height="500"
               alt="DesignOps App-First Transformation hero image">
           </picture>
@@ -111,48 +103,30 @@
 
     <!-- ======= START Portfolio hero Section ======= -->
     <section class="portfolio-description container-xl col-lg-9">
-      <h1 data-i18n="designops_title_hero">
-        Driving an App-First Transformation through DesignOps
-      </h1>
-
-      <div class="row">
-        <div class="portfolio-info col-lg-4 col-sm-12">
-          <div class="row">
-            <div class="col-4"><strong>Date</strong></div>
-            <div class="col-8">
-              <p>Jan. 2026 - Now</p>
-            </div>
-          </div>
-          <hr>
-          <div class="row">
-            <div class="col-4"><strong data-i18n="general.company">Brands</strong></div>
-            <div class="col-8">
-              <p>Eneco, Oxxio</p>
-            </div>
-          </div>
-          <hr>
-          <div class="row">
-            <div class="col-4"><strong data-i18n="general.role">Role</strong></div>
-            <div class="col-8">
-              <p>Design System Lead</p>
-            </div>
-          </div>
-          <hr>
-          <div class="row">
-            <div class="col-4"><strong data-i18n="general.tool">Tools</strong></div>
-            <div class="col-8">
-              <p>Workshops, Claude Code, React &amp; Compose</p>
-            </div>
-          </div>
+      <dl class="portfolio-facts">
+        <div class="portfolio-fact">
+          <dt>Date:</dt>
+          <dd data-i18n="designops.info_date_range">Jan. 2026 - Now</dd>
         </div>
-
-        <div class="col-lg-8 col-sm-12 px-lg-5">
-          <h3>
-            When I took ownership of the design system for Oxxio and Eneco, the mission was to rebuild trust at scale.
-            The system became the foundation of an App-first transformation, unifying Web and App experiences while
-            DesignOps established the culture and habits that enabled teams to ship quality consistently.
-          </h3>
+        <div class="portfolio-fact">
+          <dt data-i18n="general.customer">Customer:</dt>
+          <dd>Eneco, Oxxio</dd>
         </div>
+        <div class="portfolio-fact">
+          <dt data-i18n="general.role_prefix">Role:</dt>
+          <dd data-i18n="designops.info_role_desc">Design System Lead</dd>
+        </div>
+        <div class="portfolio-fact">
+          <dt data-i18n="general.used">Used:</dt>
+          <dd>Workshops, Claude Code, React &amp; Compose</dd>
+        </div>
+      </dl>
+      <div class="portfolio-intro">
+        <h3>
+          When I took ownership of the design system for Oxxio and Eneco, the mission was to rebuild trust at scale.
+          The system became the foundation of an App-first transformation, unifying Web and App experiences while
+          DesignOps established the culture and habits that enabled teams to ship quality consistently.
+        </h3>
       </div>
     </section>
     <!-- ======= END Portfolio Header ======= -->
@@ -175,7 +149,7 @@
               Additional content is currently protected and has not yet been translated.
             </p>
             <div class="text-center text-lg-start">
-              <a href="private/index.html"
+              <a href="https://private.mathieunauleau.com/designops/"
                 class="btn-custom d-inline-flex align-items-center justify-content-center align-self-center">
                 <span>Learn more</span>
                 <i class="bi bi-lock-fill"></i>
@@ -188,7 +162,34 @@
     <!-- ======= End Portfolio Development Section ======= -->
 
     <!-- ======= Start Project navigation ======= -->
-    <section class="project-nav container-xl col-lg-9" data-project-nav></section>
+    <section class="project-nav container-xl col-lg-9">
+      <div class="row gy-3">
+        <div class="col-md-6 col-12">
+          <a href="whitelabel.html" class="portfolio-link">
+            <div class="prev-next left">
+              <div class="col-12">
+                <p class="direction"><i class="bi bi-arrow-left"></i><span data-i18n="nav.prev">Previous Project</span>
+                </p>
+                <br>
+                <span class="title">White Label App</span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-md-6 col-12">
+          <a href="designsystem.html" class="portfolio-link">
+            <div class="prev-next right">
+              <div class="col-12 gx-2">
+                <p class="direction"><span data-i18n="nav.next">Up next</span><i class="bi bi-arrow-right"></i></p>
+                <br>
+                <span class="title">Pantry Design System</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
     <!-- ======= End Project navigation ======= -->
   </main>
   <!-- End #main -->
@@ -242,12 +243,6 @@
   <!-- Vendor JS Files -->
   <script src="js/localization.js"></script>
 
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
 
   <!-- Template Main JS File -->
   <script src="js/project-nav.js"></script>

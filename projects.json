@@ -1,23 +1,36 @@
 [
   {
-    "id": "whitelabel",
-    "title": "White Label App"
+    "id": "designops",
+    "title": "Fixing design in squads",
+    "href": "https://private.mathieunauleau.com/designops/"
   },
   {
-    "id": "designops",
-    "title": "DesignOps"
+    "id": "pricemeister",
+    "title": "From Excel to guided decisions",
+    "href": "https://private.mathieunauleau.com/pricemeister/"
   },
   {
     "id": "designsystem",
     "title": "Pantry Design System"
   },
   {
+    "id": "energy-app",
+    "title": "Home energy app",
+    "href": "https://private.mathieunauleau.com/energy-app/"
+  },
+  {
+    "id": "whitelabel",
+    "title": "White label eCommerce App"
+  },
+  {
     "id": "ahcompact",
     "title": "AH Compact"
   },
   {
-    "id": "notthebrief",
-    "title": "Not the brief."
+    "id": "cookbook",
+    "title": "Cookbook.md",
+    "href": "https://commeat.netlify.app/",
+    "nav": false
   },
   {
     "id": "island",
@@ -29,6 +42,6 @@
   },
   {
     "id": "kumiko",
-    "title": "Handmade Kumiko lamp"
+    "title": "Handmade wooden lamp"
   }
 ]

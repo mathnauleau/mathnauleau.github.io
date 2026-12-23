@@ -2,18 +2,6 @@
 <html lang="en">
 
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2XH0GY2B5X"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag("js", new Date());
-
-    gtag("config", "G-2XH0GY2B5X");
-  </script>
-
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <meta name="description" content="UX Portfolio project">
@@ -37,22 +25,21 @@
     rel="stylesheet">
 
   <!-- Vendor CSS Files -->
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
 
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.min.css" rel="stylesheet" integrity="sha384-vBnv27bYSGJRQPyi/b5+ZvSHCIfEOf/uBVxgFtuoVFUemjwF5hGt/AeK+XXJFVyA" crossorigin="anonymous">
 
   <!-- Template Main CSS Files -->
   <link href="assets/css/style.css" rel="stylesheet">
   <link href="custom.css" rel="stylesheet">
-  <link href="tokens.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/@mathieu.nauleau/tokens@0.2.3/tokens.css" rel="stylesheet">
+  <!-- Umami Analytics -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="683250ab-189b-4836-bc4f-a21abbd3c978"></script>
 </head>
 
 <body>
   <!-- ======= Header ======= -->
-  <header id="header" class="header fixed-top">
+  <header id="header" class="header">
     <div class="container-xxl d-flex justify-content-between header-content">
       <a href="index.html" class="logo d-flex align-items-center">
         <!-- <img src="assets/img/logo.png" alt="logo"> -->
@@ -94,9 +81,11 @@
 
   <main>
     <!-- ======= START Portfolio Header ======= -->
-    <section class="portfolio-header">
+    <section class="portfolio-header portfolio-header--title-first">
       <div class="container-fluid container-xl d-flex align-items-center">
         <div class="col-12">
+          <h1 data-i18n="rise.title_hero">Reimagining the Inflight Service Ecosystem</h1>
+          <h3 data-i18n="rise.tagline">Designing the future of inflight services.</h3>
           <img src="assets/img/portfolio/project6/project-hero.png" alt="Strategic project hero image">
         </div>
       </div>
@@ -105,58 +94,34 @@
 
     <!-- ======= START Portfolio hero Section ======= -->
     <section class="portfolio-description container-xl col-lg-9">
-      <h1>Reimagining the Inflight Service Ecosystem</h1>
-
-      <div class="row">
-        <div class="portfolio-info col-lg-4 col-sm-12">
-          <div class="row">
-            <div class="col-4">
-              <strong>Date</strong>
-            </div>
-            <div class="col-8">
-              <p>Jan 2020 - Dec 2020</p>
-            </div>
-          </div>
-          <hr>
-          <div class="row">
-            <div class="col-4">
-              <strong>Company</strong>
-            </div>
-            <div class="col-8">
-              <p>Safran Cabin Innovation</p>
-            </div>
-          </div>
-          <hr>
-          <div class="row">
-            <div class="col-4">
-              <strong>Website</strong>
-            </div>
-            <div class="col-8">
-              <p>
-                <a href="https://www.safran-group.com/companies/safran-cabin" target="_blank"
-                  rel="noopener noreferrer">Safran Cabin</a>
-              </p>
-            </div>
-          </div>
-          <hr>
-          <div class="row">
-            <div class="col-4">
-              <strong>Skills</strong>
-            </div>
-            <div class="col-8">
-              <p>Strategic design, System thinking</p>
-            </div>
-          </div>
+      <dl class="portfolio-facts">
+        <div class="portfolio-fact">
+          <dt>Date:</dt>
+          <dd data-i18n="rise.info_date_range">Jan. 2020 - Dec. 2020</dd>
         </div>
-
-        <div class="col-lg-8 col-sm-12 px-lg-5">
-          <h3>
-            2020 was (also) a challenging year for aviation. This strategic
-            project as part of the Safran Cabin company, led our team to look
-            at the micro and macro factors that would shape the future of the
-            industry.
-          </h3>
+        <div class="portfolio-fact">
+          <dt data-i18n="general.customer">Customer:</dt>
+          <dd>Safran Cabin Innovation</dd>
         </div>
+        <div class="portfolio-fact">
+          <dt data-i18n="general.website_prefix">Website:</dt>
+          <dd>
+            <a href="https://www.safran-group.com/companies/safran-cabin" target="_blank"
+              rel="noopener noreferrer">Safran Cabin</a>
+          </dd>
+        </div>
+        <div class="portfolio-fact">
+          <dt data-i18n="general.skill_prefix">Skills:</dt>
+          <dd data-i18n="rise.info_skill_desc">Strategic design, System thinking</dd>
+        </div>
+      </dl>
+      <div class="portfolio-intro">
+        <h3>
+          2020 was (also) a challenging year for aviation. This strategic
+          project as part of the Safran Cabin company, led our team to look
+          at the micro and macro factors that would shape the future of the
+          industry.
+        </h3>
       </div>
     </section>
     <!-- ======= END Portfolio Header ======= -->
@@ -328,8 +293,8 @@
 
     <!-- ======= End Project navigation ======= -->
     <section class="project-nav container-xl col-lg-9">
-      <div class="row">
-        <div class="col-6">
+      <div class="row gy-3">
+        <div class="col-md-6 col-12">
           <a href="island.html" class="portfolio-link">
             <div class="prev-next left">
               <div class="col-12">
@@ -342,7 +307,7 @@
           </a>
         </div>
 
-        <div class="col-6">
+        <div class="col-md-6 col-12">
           <a href="sketching.html" class="portfolio-link">
             <div class="prev-next right">
               <div class="col-12 gx-2">
@@ -403,12 +368,6 @@
   <!-- Vendor JS Files -->
   <script src="js/localization.js"></script>
 
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
 
   <!-- Template Main JS File -->
   <script src="assets/js/main.js"></script>
