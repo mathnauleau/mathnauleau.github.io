@@ -1,0 +1,47 @@
+[
+  {
+    "id": "designops",
+    "title": "Fixing design in squads",
+    "href": "https://private.mathieunauleau.com/designops/"
+  },
+  {
+    "id": "pricemeister",
+    "title": "From Excel to guided decisions",
+    "href": "https://private.mathieunauleau.com/pricemeister/"
+  },
+  {
+    "id": "designsystem",
+    "title": "Pantry Design System"
+  },
+  {
+    "id": "energy-app",
+    "title": "Home energy app",
+    "href": "https://private.mathieunauleau.com/energy-app/"
+  },
+  {
+    "id": "whitelabel",
+    "title": "White label eCommerce App"
+  },
+  {
+    "id": "ahcompact",
+    "title": "AH Compact"
+  },
+  {
+    "id": "cookbook",
+    "title": "Cookbook.md",
+    "href": "https://commeat.netlify.app/",
+    "nav": false
+  },
+  {
+    "id": "island",
+    "title": "Island Slide Puzzle"
+  },
+  {
+    "id": "sketching",
+    "title": "Digital Sketching"
+  },
+  {
+    "id": "kumiko",
+    "title": "Handmade wooden lamp"
+  }
+]
