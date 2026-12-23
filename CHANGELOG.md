@@ -6,9 +6,10 @@ A list of all major changes. To update for each release.
 
 ### Changed
 
-- Design tokens now come from the `@mathieu.nauleau/tokens` package (0.2.2, from jsDelivr) instead of a local `tokens.css`, so the portfolio and the CV share one design system
+- Design tokens now come from the `@mathieu.nauleau/tokens` package (0.2.3, from jsDelivr) instead of a local `tokens.css`, so the portfolio and the CV share one design system
 - `custom.css` and the style guide use the package's names: `--spacing-core-*`, `--border-radius-core-*`, `--transition-duration-*`, and text styles as `font: var(--text-*)` (hero, headings, lead-regular, body-regular, body-bold, label, overline, caption)
 - Philosophy phrases use the display text style
+- Section labels (`h5`, e.g. "CRAFT") use the overline style at 16px
 
 ### Fixed
 
